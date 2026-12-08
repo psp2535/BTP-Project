@@ -42,3 +42,17 @@ revision/Paper_Explained_Simply.pdf
 /IM-VRM_Paper.tex
 /verify_paper_integrity.py
 /An_Intelligent_Multi-Depot_Vehicle_Routing_and_Management_Model_for_Smart_Cities (1).pdf
+/main.py
+/src/
+/config/
+/notebooks/
+/project_summary.md
+/verify_*.py
+/generate_all_diagrams.py
+/generate_architecture.py
+/generate_landscape_master_diagram.py
+/generate_master_diagrams.py
+/scratch_table.py
+/*.png
+/*.pdf
+Thumbs.db

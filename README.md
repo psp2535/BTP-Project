@@ -6,7 +6,7 @@ Research code, derived data and results of our B.Tech project at **ABV-IIITM Gwa
 
 The study plans delivery tours for a mixed fleet that leaves from several depots, before the vehicles depart and with a *forecast* of the traffic they will meet. It asks how much a learned guidance signal improves a time-dependent ant colony, and it scores every plan by driving it in the traffic that was actually observed.
 
-> **Where to look.** The current study is in **[`revision/`](revision/)**. Everything else in this repository belongs to an earlier version of the project and is **superseded** — see [Earlier version](#earlier-version-superseded) before using or citing any of it.
+> **Where to look.** The current study is in **[`revision/`](revision/)**. An earlier version of the project is **superseded** and its code has been removed from this repository — see [Earlier version](#earlier-version-superseded) before using or citing any of it.
 
 ---
 
@@ -58,8 +58,8 @@ What the numbers say, including where the method does not help:
 | Path | Content |
 |---|---|
 | [`revision/`](revision/) | **Current study**: package `lgaco/`, numbered experiment scripts, tests, results, figures. Start with [`revision/README.md`](revision/README.md). |
-| `release/taxi_log_2008_by_id/` | Raw T-Drive taxi files read by `revision/scripts/01_build_data.py`. |
-| everything else | Earlier version of the project (superseded, see below). |
+| `release/` | Raw T-Drive taxi files (`taxi_log_2008_by_id/`), read by `revision/scripts/01_build_data.py`, and the user guide of the data set. |
+| `interactive_simulation.py`, `outputs/`, `requirements.txt` | Streamlit dashboard of the earlier version (superseded, see below). |
 
 ## Reproducing
 
@@ -76,7 +76,7 @@ The full sequence of experiment scripts, with what each one writes, is in [`revi
 
 ## Earlier version (superseded)
 
-The files outside `revision/` — `main.py`, `src/`, `project_summary.md`, `outputs/`, `interactive_simulation.py`, the `verify_*.py` and `generate_*.py` scripts, the notebooks and the diagrams in the root folder — belong to the first version of the project (*GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities*, also called IM-VRM / DeepACO in these files). They are kept for the record only.
+The first version of the project was called *GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities* (also IM-VRM / DeepACO). Its code, documents and diagrams have been removed from this repository; they can still be inspected in the git history at commit `3ec40f5`. The only files of that version left here are a small Streamlit dashboard (`interactive_simulation.py` with `outputs/deep_aco_comparison.csv` and the root `requirements.txt`), which displays numbers of the earlier version.
 
 **Do not use or cite the results and claims of the earlier version.** When we checked it against its own code we found that:
 
@@ -87,8 +87,6 @@ The files outside `revision/` — `main.py`, `src/`, `project_summary.md`, `outp
 - the results table of the earlier README and paper (including "23 % less CO₂", "75 % fewer iterations" and the significance statement) could not be reproduced from the code and is withdrawn;
 - the scalability and sensitivity figures of the earlier version were computed from formulas and not from solver runs;
 - the fuel model was an uncalibrated step function of speed.
-
-The earlier paper draft (`IM-VRM_Paper.tex`), the `research/` folder with those figures and the simulated reviews, and a copy of a third-party article have been removed from the repository.
 
 The current study was written from scratch for these reasons: it re-runs every experiment from the raw data and reports the results as they came out, including the less favourable ones.
 
