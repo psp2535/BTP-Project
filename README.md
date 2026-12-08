@@ -1,10 +1,24 @@
 # Learning-Guided Ant Colony Optimization for Time-Dependent Multi-Depot Green Vehicle Routing With Forecast Urban Traffic
 
-Research code, derived data and results of our B.Tech project at **ABV-IIITM Gwalior** (supervisor: Dr. Bhanu Chander).
+Research code, derived data and results of our B.Tech project at **ABV-IIITM Gwalior**, supervised by **Dr. Bhanu Chander**.
+
+🌐 **Live demo:** [fleetmaster-api.vercel.app](https://fleetmaster-api.vercel.app/) — a simplified interactive illustration (code in [td-dijkstra-aco-router](https://github.com/psp2535/td-dijkstra-aco-router)); its numbers are not results of this study.
 
 The study plans delivery tours for a mixed fleet that leaves from several depots, before the vehicles depart and with a *forecast* of the traffic they will meet. It asks how much a learned guidance signal improves a time-dependent ant colony, and it scores every plan by driving it in the traffic that was actually observed.
 
 > **Where to look.** The current study is in **[`revision/`](revision/)**. Everything else in this repository belongs to an earlier version of the project and is **superseded** — see [Earlier version](#earlier-version-superseded) before using or citing any of it.
+
+---
+
+## 👥 Team
+
+| | Name | GitHub | LinkedIn |
+|:-:|---|---|---|
+| <img src="https://github.com/psp2535.png?size=80" width="60" /> | **Pathange Sai Pranav** | [@psp2535](https://github.com/psp2535) | [pathangesaipranav](https://www.linkedin.com/in/pathangesaipranav/) |
+| <img src="https://github.com/suri5790.png?size=80" width="60" /> | **Chakali Surendra** | [@suri5790](https://github.com/suri5790) | [surendrachakali](https://www.linkedin.com/in/surendrachakali/) |
+| <img src="https://github.com/Satwik2529.png?size=80" width="60" /> | **Duppala Satwik** | [@Satwik2529](https://github.com/Satwik2529) | [satwik2529dsk](https://www.linkedin.com/in/satwik2529dsk/) |
+
+**Supervisor:** Dr. Bhanu Chander, ABV-IIITM Gwalior
 
 ---
 
@@ -58,10 +72,6 @@ python tests/smoke_core.py          # travel-time model, exact search, fuel mode
 
 The full sequence of experiment scripts, with what each one writes, is in [`revision/README.md`](revision/README.md). Every table of the paper is generated from `revision/results/` by a script; no number is typed by hand.
 
-## Demo
-
-An interactive web demo of traffic-aware routing on the Beijing road map is kept in a separate repository: [td-dijkstra-aco-router](https://github.com/psp2535/td-dijkstra-aco-router). It is a simplified single-vehicle illustration; its numbers are not results of this study.
-
 ---
 
 ## Earlier version (superseded)
@@ -74,6 +84,7 @@ The files outside `revision/` — `main.py`, `src/`, `research/`, `IM-VRM_Paper.
 - each vehicle was routed on its own with a random depot, so the problem solved was not a multi-depot problem;
 - the methods that were compared minimised different objectives;
 - the congestion forecaster used information from the hour it was predicting, and the accuracy stated in the earlier documents (91.4 %) is not produced by the code — its own output gives about 60 %;
+- the results table of the earlier README and paper (including "23 % less CO₂", "75 % fewer iterations" and the significance statement) could not be reproduced from the code and is withdrawn;
 - the scripts in `research/experiments/` compute their "results" from formulas and do not run any solver, so the files in `research/figures/` and `research/tables/` are not experimental results;
 - the fuel model was an uncalibrated step function of speed.
 
