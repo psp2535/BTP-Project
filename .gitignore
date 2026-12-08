@@ -22,3 +22,17 @@ env/
 # IDEs and OS files
 .vscode/
 .DS_Store
+
+# Current study (revision/): intermediate files that the scripts regenerate
+revision/cache/*.pkl
+revision/results/bench/
+revision/results/md/
+revision/results/mdlg/
+revision/results/scen/
+revision/results/logs/
+revision/.pytest_cache/
+
+# Manuscript under review and working documents: not part of the public repository
+revision/paper/
+revision/paper_overleaf.zip
+revision/Paper_Explained_Simply.pdf

@@ -1,144 +1,87 @@
-# GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities
+# Learning-Guided Ant Colony Optimization for Time-Dependent Multi-Depot Green Vehicle Routing With Forecast Urban Traffic
 
-This repository contains a modular, lightweight Python project structure for reproducing the baseline preprocessing pipeline of the **IM-VRM** (*Intelligent Multi-Depot Vehicle Routing and Management*) model using the Microsoft **T-Drive** taxi trajectory dataset.
+Research code, derived data and results of our B.Tech project at **ABV-IIITM Gwalior** (supervisor: Dr. Bhanu Chander).
 
-The IM-VRM framework was introduced in:
-> *"An Intelligent Multi-Depot Vehicle Routing and Management Model for Smart Cities,"*  
-> **IEEE Transactions on Intelligent Transportation Systems** (Volume 26, Issue 6, June 2025).
+The study plans delivery tours for a mixed fleet that leaves from several depots, before the vehicles depart and with a *forecast* of the traffic they will meet. It asks how much a learned guidance signal improves a time-dependent ant colony, and it scores every plan by driving it in the traffic that was actually observed.
 
----
-
-## 📖 Theoretical Primitives
-
-This phase implements the exact data cleaning, kinematic modeling, trip segmentation, spatial binned congestion profiling, grid transition graph construction, and fleet metadata creation required for the routing model.
-
-### 1. Geospatial & Kinematic Calculations
-For consecutive GPS logs $P_1(\text{lat}_1, \text{lon}_1)$ and $P_2(\text{lat}_2, \text{lon}_2)$ recorded at times $t_1$ and $t_2$:
-*   **Geodetic Distance ($\Delta d$):** Calculated using the Haversine formula:
-    $$a = \sin^2\left(\frac{\Delta \text{lat}}{2}\right) + \cos(\text{lat}_1)\cos(\text{lat}_2)\sin^2\left(\frac{\Delta \text{lon}}{2}\right)$$
-    $$\Delta d = 2 R \arcsin(\sqrt{a})$$
-    where $R = 6,371,000\text{ meters}$.
-*   **Velocity ($v$):** Computed as $v = \Delta d / \Delta t$, where $\Delta t = t_2 - t_1$. If $v > v_{\text{limit}}$ (e.g., 120 km/h), the destination point is filtered out as a GPS anomaly.
-*   **Acceleration ($a$):** Computed as $a = \frac{v_2 - v_1}{\Delta t}$.
-
-### 2. Green Emission & Fuel Estimation
-To model ecological routing costs, we implement a physics-based load-dependent fuel consumption model:
-*   **Payload Correction:** 
-    $$F_{\text{adj}} = F_{\text{base}} \times \left(1 + \lambda_{\text{load}} \times \frac{\text{Payload}_{\text{kg}}}{100}\right)$$
-    where $F_{\text{base}}$ is the base fuel rate (L/100km) and $\lambda_{\text{load}}$ is the load penalty factor.
-*   **Speed Efficiency Curve:** Vehicles consume fuel less efficiently in stop-and-go conditions or at extreme speeds due to aerodynamic drag. We scale consumption by a U-shaped efficiency multiplier $\eta(v)$:
-    *   $\eta(v) = 2.0$ for $v < 10\text{ km/h}$ (crawl/congestion)
-    *   $\eta(v) = 1.4$ for $10 \le v < 30\text{ km/h}$ (city traffic)
-    *   $\eta(v) = 1.0$ for $30 \le v < 60\text{ km/h}$ (optimum cruise range)
-    *   $\eta(v) = 1.25$ for $60 \le v < 90\text{ km/h}$ (highway speed)
-    *   $\eta(v) = 1.6$ for $v \ge 90\text{ km/h}$ (drag-dominated)
-*   **Step Consumption (L):** $\text{Fuel} = \frac{F_{\text{adj}}}{100} \times \left(\frac{\Delta d}{1000}\right) \times \eta(v)$ (with idle consumption applied when $v \approx 0$).
-*   **Carbon Emissions (g):** $\text{CO}_2 = \text{Fuel} \times \text{CO}_{2,\text{per\_liter}}$.
-
-### 3. Spatial Grid Congestion Labeling
-Beijing is binned into an $N \times M$ grid.
-*   **Free Flow Speed ($V_{\text{ff}}$):** Defined per grid cell as the 90th percentile of all speeds observed in that cell.
-*   **Congestion Ratio ($R_{\text{cong}}$):** For any hour of the day $h$, the ratio is $R_{\text{cong}} = V_{\text{avg}}(h) / V_{\text{ff}}$.
-*   **Discrete Levels:**
-    *   **Level 0 (FreeFlow):** $R_{\text{cong}} \ge 0.7$
-    *   **Level 1 (Moderate):** $0.4 \le R_{\text{cong}} < 0.7$
-    *   **Level 2 (Congested):** $R_{\text{cong}} < 0.4$
-
-### 4. Grid Transition Graph
-Nodes correspond to visited grid cells $(r, c)$. A directed edge is created from $(r_1, c_1) \to (r_2, c_2)$ if a taxi actually transitions between the two cells in consecutive time steps. Edges are weighted by transition counts and average transition speeds.
+> **Where to look.** The current study is in **[`revision/`](revision/)**. Everything else in this repository belongs to an earlier version of the project and is **superseded** — see [Earlier version](#earlier-version-superseded) before using or citing any of it.
 
 ---
 
-## 📁 Repository Structure
+## The study in brief
 
-```
-T-drive Taxi Trajectories/
-├── config/
-│   └── default_config.yaml     # Bounding boxes, thresholds, grid sizes, vehicle parameters
-├── data/
-│   ├── raw/                    # Data directory for raw T-Drive .txt files
-│   └── processed/              # Processed grid statistics, clean trajectories, trip segments
-├── notebooks/
-│   ├── 01_data_exploration.ipynb  # Basic trajectory cleaning and stats exploration
-│   └── 02_grid_analysis.ipynb     # Spatial grid binning and congestion analysis
-├── src/
-│   ├── __init__.py
-│   ├── preprocessing/
-│   │   ├── __init__.py
-│   │   ├── cleaning.py         # Parsing raw logs, geospatial bounds, speed threshold filters
-│   │   └── segmentation.py     # Splitting trajectories into individual trips
-│   ├── features/
-│   │   ├── __init__.py
-│   │   ├── spatial_grid.py     # Map coordinates to NxM grids, aggregate speeds per cell
-│   │   ├── metrics.py          # Delta distance, delta time, velocity, and emissions calculation
-│   │   └── vehicle.py          # Generator for synthetic multi-depot fleet details & capacity metadata
-│   ├── graph/
-│   │   ├── __init__.py
-│   │   └── grid_graph.py       # Construct spatial cell nodes and transition edges
-│   └── utils/
-│       ├── __init__.py
-│       └── helpers.py          # Haversine distance, YAML config loader, logging setup
-├── outputs/                    # Output directory for logs, grid speed matrices, and visualizations
-├── main.py                     # Entry point for baseline processing pipeline
-├── requirements.txt            # Minimal dependencies (numpy, pandas, matplotlib, pyyaml, tqdm)
-└── README.md                   # Instructions for data setup, pipeline stages, and reproduction
-```
+| | |
+|---|---|
+| **Problem** | Multi-depot, time-dependent, heterogeneous-fleet green vehicle routing. One objective: fixed vehicle cost + driver cost + fuel cost. |
+| **Data** | Microsoft T-Drive taxi trajectories, Beijing, 2–8 February 2008 (10,357 taxis, 17.66 million GPS fixes). |
+| **Road network** | Grid network of 212 nodes and 1,286 directed edges with time-dependent speeds. |
+| **Fuel model** | Comprehensive modal emission model (CMEM) with published vehicle parameters. Fuel and CO₂ are model estimates, not measurements. |
+| **Forecaster (TCFMu)** | XGBoost classifier of the congestion state of each cell and hour, using only information available at dispatch. |
+| **Planner** | Exact time-dependent shortest paths, then a fleet-level ant colony (20 ants × 100 iterations) that chooses depots, vehicle classes, customer allocation and visiting order together. |
+| **LG-ACO** | The same colony with its visibility multiplied by a learned correction (a small network trained with REINFORCE on development days). |
+| **Protocol** | Development days 2–4 February; test days 5–8 February, each forecast with models fitted only on earlier days. 90 test instances (20, 50 and 100 customers). Paired differences with 95 % bootstrap intervals and Wilcoxon signed-rank tests. |
 
----
+## Main results
 
-## ⚙️ Setup and Installation
+Realised cost on the 90 test instances, as paired difference in per cent (negative = first method cheaper), with the 95 % bootstrap interval. Source: [`revision/results/tables.txt`](revision/results/tables.txt).
 
-1.  **Clone the workspace** and ensure Python 3.8+ is installed.
-2.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  **Setup Dataset:**  
-    By default, the pipeline expects the raw T-Drive trajectory text files inside the directory specified in `config/default_config.yaml` (default: `release/taxi_log_2008_by_id`). Make sure the raw `.txt` files are located there.
+| Comparison | 20 customers | 50 customers | 100 customers |
+|---|---|---|---|
+| LG-ACO vs TD-ACO | +0.9 [−0.3, +2.1] | −10.1 [−10.8, −9.3] | −15.7 [−16.3, −15.1] |
+| LG-ACO vs class-aware TD-ACO | +1.7 [+0.8, +2.7] | −3.6 [−4.1, −3.2] | −7.5 [−8.1, −7.0] |
+| TD-ACO vs classical ACO (no traffic forecast) | −0.3 [−1.0, +0.4] | −0.2 [−0.8, +0.4] | −0.6 [−1.2, −0.0] |
+| TD-ACO with perfect traffic information vs with the forecast | −0.1 [−0.7, +0.5] | −0.2 [−0.8, +0.3] | +0.1 [−0.5, +0.7] |
 
----
+What the numbers say, including where the method does not help:
 
-## 🚀 Running the Pipeline
+- The learned guidance lowers the cost clearly on medium and large instances. On small instances (20 customers) it gives no gain, and it is slightly worse than the class-aware baseline.
+- A large part of the gain comes from choosing the vehicle class better: the hand-written class-aware baseline recovers more than half of it.
+- Planning with time-dependent forecasts instead of average speeds changes the cost by well under 1 % on this network, and perfect traffic information would not have helped either.
+- TCFMu predicts the congestion state correctly in 65.4 % of the held-out cell-hours.
 
-You can run the full pipeline or isolate specific stages using the `--step` argument.
+## Repository layout
 
-### 1. Run the Entire Preprocessing & Modeling Baseline
-Executes all processing, congestion labeling, graph transitions, and synthetic fleet generation for the default subset of 50 taxis:
+| Path | Content |
+|---|---|
+| [`revision/`](revision/) | **Current study**: package `lgaco/`, numbered experiment scripts, tests, results, figures. Start with [`revision/README.md`](revision/README.md). |
+| `release/taxi_log_2008_by_id/` | Raw T-Drive taxi files read by `revision/scripts/01_build_data.py`. |
+| everything else | Earlier version of the project (superseded, see below). |
+
+## Reproducing
+
 ```bash
-python main.py --step all --num-taxis 50
+cd revision
+pip install -r requirements.txt
+python scripts/01_build_data.py     # raw taxi files -> cache/aggregate.npz
+python tests/smoke_core.py          # travel-time model, exact search, fuel model
 ```
 
-### 2. Run Individual Steps
-*   **Step 1: Trajectory Cleaning, Trip Segmentation & Kinematic features**
-    ```bash
-    python main.py --step preprocess --num-taxis 50
-    ```
-    Outputs processed data to `data/processed/clean_trips.csv`.
+The full sequence of experiment scripts, with what each one writes, is in [`revision/README.md`](revision/README.md). Every table of the paper is generated from `revision/results/` by a script; no number is typed by hand.
 
-*   **Step 2: Calculate Grid-based Congestion Levels**
-    ```bash
-    python main.py --step congestion
-    ```
-    Outputs congestion profiles to `data/processed/grid_congestion_stats.csv`.
+## Demo
 
-*   **Step 3: Construct Grid transition topology**
-    ```bash
-    python main.py --step graph
-    ```
-    Outputs graph connectivity to `data/processed/graph_nodes.json` and `data/processed/graph_edges.csv`.
-
-*   **Step 4: Generate Synthetic Delivery Fleet Profiles**
-    ```bash
-    python main.py --step fleet
-    ```
-    Outputs depot coordinates and vehicle configurations to `data/processed/synthetic_fleet.json`.
+An interactive web demo of traffic-aware routing on the Beijing road map is kept in a separate repository: [td-dijkstra-aco-router](https://github.com/psp2535/td-dijkstra-aco-router). It is a simplified single-vehicle illustration; its numbers are not results of this study.
 
 ---
 
-## 🧪 Pipeline Verification
+## Earlier version (superseded)
 
-To guarantee correctness, run the programmatic test suite:
-```bash
-python verify_pipeline.py
-```
-This runs the pipeline on a small 5-taxi subset and automatically checks the output schema matching, row sanity, and directory structure.
+The files outside `revision/` — `main.py`, `src/`, `research/`, `IM-VRM_Paper.tex`, `project_summary.md`, `outputs/`, `interactive_simulation.py`, the `verify_*.py` and `generate_*.py` scripts, the notebooks and the diagrams in the root folder — belong to the first version of the project (*GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities*, also called IM-VRM / DeepACO in these files). They are kept for the record only.
+
+**Do not use or cite the results and claims of the earlier version.** When we checked it against its own code we found that:
+
+- the learned method was evaluated on the same instances it was trained on;
+- each vehicle was routed on its own with a random depot, so the problem solved was not a multi-depot problem;
+- the methods that were compared minimised different objectives;
+- the congestion forecaster used information from the hour it was predicting, and the accuracy stated in the earlier documents (91.4 %) is not produced by the code — its own output gives about 60 %;
+- the scripts in `research/experiments/` compute their "results" from formulas and do not run any solver, so the files in `research/figures/` and `research/tables/` are not experimental results;
+- the fuel model was an uncalibrated step function of speed.
+
+The current study was written from scratch for these reasons: it re-runs every experiment from the raw data and reports the results as they came out, including the less favourable ones.
+
+## Data
+
+The taxi trajectories are the T-Drive sample released by Microsoft Research. If you use them, please cite:
+
+- J. Yuan, Y. Zheng, X. Xie, and G. Sun, "Driving with knowledge from the physical world," in *Proc. ACM SIGKDD*, 2011.
+- J. Yuan, Y. Zheng, C. Zhang, W. Xie, X. Xie, G. Sun, and Y. Huang, "T-Drive: Driving directions based on taxi trajectories," in *Proc. ACM SIGSPATIAL GIS*, 2010.

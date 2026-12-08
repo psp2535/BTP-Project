@@ -1,0 +1,517 @@
+
+=== n = 20  (30 instances) ===
+method                      cost    gap%       km   hours  fuel L  CO2 kg   veh  late     sec
+Greedy NN                 293.28  +24.22    262.0   11.37    62.8   168.9  2.77  0.00    0.01
+Classical ACO             236.47   +0.29    192.2    8.80    51.1   137.4  1.99  0.00    2.13
+TD-ACO (profile)          236.89   +0.48    193.9    8.80    51.2   137.7  2.00  0.00    2.15
+TD-ACO                    236.02   +0.00    192.4    8.75    51.4   138.3  1.97  0.01    2.14
+TD-ACO-CA                 233.81   -0.83    188.6    8.61    50.4   135.4  1.97  0.00    2.24
+LG-ACO                    237.76   +0.86    189.8    8.70    51.8   139.2  1.97  0.01    2.47
+LG-ACO (k=1)              243.09   +3.18    190.0    8.72    53.3   143.5  1.97  0.00    2.16
+TD-ACO (oracle)           235.66   -0.10    192.3    8.71    51.2   137.7  1.98  0.00    2.10
+LG-ACO coord              239.26   +1.54    188.5    8.66    52.1   140.1  1.97  0.03    4.16
+LG-ACO nofeat             234.37   -0.62    189.8    8.66    50.8   136.5  1.97  0.00    3.96
+LG-ACO ph-trained         237.46   +0.76    189.3    8.70    51.4   138.3  1.97  0.03    4.05
+TD-ACO no-pheromone       240.68   +2.02    199.4    9.04    53.1   142.9  1.97  0.07    2.06
+LG-ACO no-pheromone       238.20   +1.08    190.9    8.72    51.9   139.5  1.97  0.00    2.29
+LG-ACO arcs-only          234.37   -0.62    190.0    8.68    50.6   136.2  1.97  0.00    2.62
+LG-ACO start/end-only     239.36   +1.58    189.7    8.62    52.0   139.7  1.97  0.00    2.45
+LG-ACO no-pheromone (k=1)    243.42   +3.33    191.0    8.76    53.2   143.1  1.97  0.00    2.14
+LG-ACO arcs-only (k=1)    235.54   -0.07    191.4    8.74    51.2   137.6  1.97  0.03    2.38
+LG-ACO start/end-only (k=1)    241.80   +2.58    188.5    8.64    52.3   140.5  1.97  0.00    2.19
+
+=== n = 50  (30 instances) ===
+method                      cost    gap%       km   hours  fuel L  CO2 kg   veh  late     sec
+Greedy NN                 583.87  +20.44    448.5   21.19   115.4   310.2  5.47  0.00    0.03
+Classical ACO             485.39   +0.23    364.6   17.99   101.1   271.8  3.98  0.00    9.42
+TD-ACO (profile)          482.32   -0.43    361.4   17.85   100.8   271.0  3.91  0.00    9.94
+TD-ACO                    484.42   +0.00    362.1   17.92   100.4   270.0  4.00  0.02    9.74
+TD-ACO-CA                 451.87   -6.69    334.7   16.92    97.9   263.3  3.10  0.01   10.33
+LG-ACO                    435.26  -10.09    310.3   15.96    92.0   247.5  3.07  0.00    9.05
+LG-ACO (k=1)              436.56   -9.80    310.3   15.98    92.5   248.7  3.09  0.03   11.39
+TD-ACO (oracle)           483.33   -0.21    362.8   17.83   100.5   270.3  3.98  0.00   18.79
+LG-ACO coord              436.50   -9.81    310.8   16.01    92.6   249.0  3.07  0.07   42.40
+LG-ACO nofeat             434.42  -10.26    309.8   15.96    91.4   245.9  3.07  0.00   40.76
+LG-ACO ph-trained         433.11  -10.52    306.4   15.83    91.2   245.3  3.07  0.00   36.97
+TD-ACO no-pheromone       505.63   +4.41    389.9   18.99   106.7   286.9  4.17  0.00   23.99
+LG-ACO no-pheromone       441.51   -8.80    319.5   16.29    94.6   254.4  3.07  0.03    8.49
+LG-ACO arcs-only          465.71   -3.82    333.2   16.80    92.8   249.6  4.03  0.00    9.01
+LG-ACO start/end-only     448.04   -7.50    329.1   16.72    96.3   258.9  3.10  0.00    8.65
+LG-ACO no-pheromone (k=1)    439.30   -9.24    314.3   16.13    93.9   252.6  3.07  0.03   22.01
+LG-ACO arcs-only (k=1)    473.46   -2.25    342.0   17.17    94.8   255.1  4.07  0.00   24.02
+LG-ACO start/end-only (k=1)    449.56   -7.19    332.3   16.85    96.6   259.8  3.10  0.00   15.09
+
+=== n = 100  (30 instances) ===
+method                      cost    gap%       km   hours  fuel L  CO2 kg   veh  late     sec
+Greedy NN                1061.64  +15.49    807.2   38.63   207.5   558.0 10.20  0.10    0.19
+Classical ACO             925.53   +0.65    672.4   33.83   184.6   496.5  8.21  0.01   43.73
+TD-ACO (profile)          927.76   +0.89    674.3   33.94   184.8   496.9  8.24  0.00   26.57
+TD-ACO                    919.82   +0.00    664.1   33.66   183.3   492.9  8.09  0.02   27.57
+TD-ACO-CA                 838.36   -8.84    590.9   30.91   173.2   465.7  6.09  0.02  116.57
+LG-ACO                    774.96  -15.70    498.7   27.36   148.4   399.2  6.03  0.00   27.68
+LG-ACO (k=1)              768.87  -16.35    490.4   26.95   146.4   393.7  6.03  0.00   28.77
+TD-ACO (oracle)           920.45   +0.08    672.2   33.73   185.2   498.1  8.01  0.01  113.76
+LG-ACO coord              779.06  -15.24    505.6   27.60   150.0   403.5  6.03  0.00   30.89
+LG-ACO nofeat             778.32  -15.33    505.3   27.57   149.6   402.4  6.03  0.00   32.84
+LG-ACO ph-trained         773.03  -15.90    497.0   27.22   148.3   398.7  6.03  0.00   33.06
+TD-ACO no-pheromone       953.26   +3.67    712.6   35.43   194.6   523.3  8.23  0.00   24.51
+LG-ACO no-pheromone       792.43  -13.81    524.9   28.24   155.9   419.3  6.03  0.00   26.88
+LG-ACO arcs-only          881.84   -4.11    609.3   31.43   168.9   454.3  7.97  0.00   28.99
+LG-ACO start/end-only     812.17  -11.69    553.1   29.52   162.2   436.3  6.07  0.00   27.14
+LG-ACO no-pheromone (k=1)    779.79  -15.16    507.9   27.63   151.3   407.0  6.00  0.00   24.15
+LG-ACO arcs-only (k=1)    914.78   -0.50    625.2   31.95   170.5   458.5  8.77  0.00   26.56
+LG-ACO start/end-only (k=1)    810.41  -11.85    554.5   29.49   162.6   437.2  6.03  0.03   25.30
+
+=== paired differences in realised cost (candidate vs reference, % ; negative = candidate better) ===
+learned visibility (LG-ACO vs TD-ACO)                n=20    +0.86% [ -0.34,  +2.12] p=0.919   W/T/L 18/0/12
+learned visibility (LG-ACO vs TD-ACO)                n=50   -10.09% [-10.81,  -9.33] p=<0.001  W/T/L 30/0/0
+learned visibility (LG-ACO vs TD-ACO)                n=100  -15.70% [-16.26, -15.12] p=<0.001  W/T/L 30/0/0
+learned visibility (LG-ACO vs TD-ACO)                n=all   -8.31% [ -9.79,  -6.82] p=<0.001  W/T/L 78/0/12
+time-dependent forecasts (TD-ACO vs Classical ACO)   n=20    -0.25% [ -1.01,  +0.43] p=0.685   W/T/L 15/0/15
+time-dependent forecasts (TD-ACO vs Classical ACO)   n=50    -0.20% [ -0.80,  +0.43] p=0.543   W/T/L 18/0/12
+time-dependent forecasts (TD-ACO vs Classical ACO)   n=100   -0.61% [ -1.21,  -0.02] p=0.067   W/T/L 19/0/11
+time-dependent forecasts (TD-ACO vs Classical ACO)   n=all   -0.35% [ -0.73,  +0.02] p=0.062   W/T/L 52/0/38
+LG-ACO vs class-aware TD-ACO                         n=20    +1.70% [ +0.81,  +2.67] p=0.002   W/T/L 9/0/21
+LG-ACO vs class-aware TD-ACO                         n=50    -3.64% [ -4.12,  -3.17] p=<0.001  W/T/L 30/0/0
+LG-ACO vs class-aware TD-ACO                         n=100   -7.52% [ -8.08,  -6.96] p=<0.001  W/T/L 30/0/0
+LG-ACO vs class-aware TD-ACO                         n=all   -3.15% [ -4.01,  -2.28] p=<0.001  W/T/L 69/0/21
+class-aware rule (TD-ACO-CA vs TD-ACO)               n=20    -0.83% [ -1.63,  -0.00] p=0.035   W/T/L 22/0/8
+class-aware rule (TD-ACO-CA vs TD-ACO)               n=50    -6.69% [ -7.43,  -5.91] p=<0.001  W/T/L 30/0/0
+class-aware rule (TD-ACO-CA vs TD-ACO)               n=100   -8.84% [ -9.38,  -8.29] p=<0.001  W/T/L 30/0/0
+class-aware rule (TD-ACO-CA vs TD-ACO)               n=all   -5.45% [ -6.24,  -4.64] p=<0.001  W/T/L 82/0/8
+TCFMu vs historical profile (TD-ACO)                 n=20    -0.43% [ -1.31,  +0.26] p=0.371   W/T/L 18/0/12
+TCFMu vs historical profile (TD-ACO)                 n=50    +0.46% [ -0.11,  +1.05] p=0.164   W/T/L 12/0/18
+TCFMu vs historical profile (TD-ACO)                 n=100   -0.86% [ -1.41,  -0.30] p=0.008   W/T/L 20/0/10
+TCFMu vs historical profile (TD-ACO)                 n=all   -0.28% [ -0.69,  +0.10] p=0.145   W/T/L 50/0/40
+full framework (LG-ACO vs Classical ACO)             n=20    +0.62% [ -0.85,  +2.11] p=0.761   W/T/L 14/0/16
+full framework (LG-ACO vs Classical ACO)             n=50   -10.29% [-10.91,  -9.61] p=<0.001  W/T/L 30/0/0
+full framework (LG-ACO vs Classical ACO)             n=100  -16.23% [-16.69, -15.74] p=<0.001  W/T/L 30/0/0
+full framework (LG-ACO vs Classical ACO)             n=all   -8.64% [-10.16,  -7.08] p=<0.001  W/T/L 74/0/16
+colony search (TD-ACO vs greedy)                     n=20   -19.09% [-21.19, -17.11] p=<0.001  W/T/L 30/0/0
+colony search (TD-ACO vs greedy)                     n=50   -16.74% [-18.31, -15.16] p=<0.001  W/T/L 30/0/0
+colony search (TD-ACO vs greedy)                     n=100  -13.30% [-14.37, -12.15] p=<0.001  W/T/L 30/0/0
+colony search (TD-ACO vs greedy)                     n=all  -16.38% [-17.45, -15.35] p=<0.001  W/T/L 90/0/0
+perfect information (oracle vs TCFMu, TD-ACO)        n=20    -0.10% [ -0.69,  +0.51] p=0.570   W/T/L 17/0/13
+perfect information (oracle vs TCFMu, TD-ACO)        n=50    -0.21% [ -0.76,  +0.31] p=0.503   W/T/L 15/0/15
+perfect information (oracle vs TCFMu, TD-ACO)        n=100   +0.08% [ -0.51,  +0.65] p=0.715   W/T/L 12/0/18
+perfect information (oracle vs TCFMu, TD-ACO)        n=all   -0.07% [ -0.41,  +0.25] p=0.877   W/T/L 44/0/46
+coordinates instead of GNN embedding                 n=20    +0.65% [ -0.10,  +1.36] p=0.077   W/T/L 11/0/19
+coordinates instead of GNN embedding                 n=50    +0.32% [ -0.21,  +0.84] p=0.299   W/T/L 13/0/17
+coordinates instead of GNN embedding                 n=100   +0.55% [ -0.01,  +1.10] p=0.055   W/T/L 11/0/19
+coordinates instead of GNN embedding                 n=all   +0.51% [ +0.16,  +0.85] p=0.006   W/T/L 35/0/55
+no node-identity inputs                              n=20    -1.41% [ -2.23,  -0.64] p=0.002   W/T/L 20/0/10
+no node-identity inputs                              n=50    -0.18% [ -0.80,  +0.44] p=0.584   W/T/L 14/0/16
+no node-identity inputs                              n=100   +0.44% [ -0.08,  +0.94] p=0.100   W/T/L 12/0/18
+no node-identity inputs                              n=all   -0.38% [ -0.80,  +0.03] p=0.539   W/T/L 46/0/44
+no node-identity inputs vs coordinates               n=20    -2.00% [ -3.16,  -0.86] p=0.001   W/T/L 20/3/7
+no node-identity inputs vs coordinates               n=50    -0.48% [ -1.18,  +0.22] p=0.171   W/T/L 18/0/12
+no node-identity inputs vs coordinates               n=100   -0.09% [ -0.74,  +0.56] p=1.000   W/T/L 13/0/17
+no node-identity inputs vs coordinates               n=all   -0.86% [ -1.40,  -0.35] p=0.027   W/T/L 51/3/36
+pheromone-aware training                             n=20    -0.08% [ -0.87,  +0.76] p=0.662   W/T/L 15/2/13
+pheromone-aware training                             n=50    -0.46% [ -1.13,  +0.19] p=0.371   W/T/L 15/0/15
+pheromone-aware training                             n=100   -0.24% [ -0.76,  +0.29] p=0.360   W/T/L 17/0/13
+pheromone-aware training                             n=all   -0.26% [ -0.65,  +0.13] p=0.182   W/T/L 47/2/41
+TD-ACO without pheromone                             n=20    +2.02% [ +1.41,  +2.64] p=<0.001  W/T/L 3/0/27
+TD-ACO without pheromone                             n=50    +4.41% [ +3.60,  +5.16] p=<0.001  W/T/L 2/0/28
+TD-ACO without pheromone                             n=100   +3.67% [ +3.03,  +4.33] p=<0.001  W/T/L 1/0/29
+TD-ACO without pheromone                             n=all   +3.37% [ +2.92,  +3.81] p=<0.001  W/T/L 6/0/84
+LG-ACO without pheromone                             n=20    +0.21% [ -0.15,  +0.60] p=0.327   W/T/L 11/2/17
+LG-ACO without pheromone                             n=50    +1.45% [ +1.01,  +1.86] p=<0.001  W/T/L 4/0/26
+LG-ACO without pheromone                             n=100   +2.25% [ +1.96,  +2.54] p=<0.001  W/T/L 0/0/30
+LG-ACO without pheromone                             n=all   +1.30% [ +1.03,  +1.57] p=<0.001  W/T/L 15/2/73
+learned visibility, no pheromone                     n=20    -0.92% [ -2.16,  +0.37] p=0.105   W/T/L 19/0/11
+learned visibility, no pheromone                     n=50   -12.63% [-13.30, -11.93] p=<0.001  W/T/L 30/0/0
+learned visibility, no pheromone                     n=100  -16.84% [-17.39, -16.22] p=<0.001  W/T/L 30/0/0
+learned visibility, no pheromone                     n=all  -10.13% [-11.61,  -8.64] p=<0.001  W/T/L 79/0/11
+arc corrections only vs TD-ACO                       n=20    -0.62% [ -1.33,  +0.08] p=0.073   W/T/L 20/0/10
+arc corrections only vs TD-ACO                       n=50    -3.82% [ -4.76,  -2.88] p=<0.001  W/T/L 28/0/2
+arc corrections only vs TD-ACO                       n=100   -4.11% [ -4.88,  -3.25] p=<0.001  W/T/L 29/0/1
+arc corrections only vs TD-ACO                       n=all   -2.85% [ -3.43,  -2.29] p=<0.001  W/T/L 77/0/13
+start/end corrections only vs TD-ACO                 n=20    +1.58% [ -0.07,  +3.31] p=0.360   W/T/L 17/0/13
+start/end corrections only vs TD-ACO                 n=50    -7.50% [ -8.30,  -6.68] p=<0.001  W/T/L 30/0/0
+start/end corrections only vs TD-ACO                 n=100  -11.69% [-12.36, -11.07] p=<0.001  W/T/L 30/0/0
+start/end corrections only vs TD-ACO                 n=all   -5.87% [ -7.16,  -4.55] p=<0.001  W/T/L 77/0/13
+LG-ACO (forecast) vs TD-ACO (oracle)                 n=20    +0.99% [ -0.41,  +2.43] p=0.393   W/T/L 13/0/17
+LG-ACO (forecast) vs TD-ACO (oracle)                 n=50    -9.90% [-10.50,  -9.25] p=<0.001  W/T/L 30/0/0
+LG-ACO (forecast) vs TD-ACO (oracle)                 n=100  -15.76% [-16.34, -15.19] p=<0.001  W/T/L 30/0/0
+LG-ACO (forecast) vs TD-ACO (oracle)                 n=all   -8.22% [ -9.74,  -6.69] p=<0.001  W/T/L 73/0/17
+full-strength correction (k=1) vs LG-ACO             n=20    +2.28% [ +1.48,  +3.20] p=<0.001  W/T/L 1/0/29
+full-strength correction (k=1) vs LG-ACO             n=50    +0.33% [ -0.11,  +0.79] p=0.318   W/T/L 16/0/14
+full-strength correction (k=1) vs LG-ACO             n=100   -0.77% [ -1.22,  -0.32] p=<0.001  W/T/L 23/0/7
+full-strength correction (k=1) vs LG-ACO             n=all   +0.61% [ +0.19,  +1.06] p=0.453   W/T/L 40/0/50
+full-strength correction (k=1) vs TD-ACO             n=20    +3.18% [ +1.47,  +4.92] p=0.029   W/T/L 11/0/19
+full-strength correction (k=1) vs TD-ACO             n=50    -9.80% [-10.64,  -8.88] p=<0.001  W/T/L 30/0/0
+full-strength correction (k=1) vs TD-ACO             n=100  -16.35% [-16.99, -15.69] p=<0.001  W/T/L 30/0/0
+full-strength correction (k=1) vs TD-ACO             n=all   -7.65% [ -9.41,  -5.85] p=<0.001  W/T/L 71/0/19
+full-strength correction (k=1) vs TD-ACO-CA          n=20    +4.02% [ +2.83,  +5.25] p=<0.001  W/T/L 2/0/28
+full-strength correction (k=1) vs TD-ACO-CA          n=50    -3.32% [ -4.06,  -2.58] p=<0.001  W/T/L 28/0/2
+full-strength correction (k=1) vs TD-ACO-CA          n=100   -8.23% [ -8.92,  -7.52] p=<0.001  W/T/L 30/0/0
+full-strength correction (k=1) vs TD-ACO-CA          n=all   -2.51% [ -3.66,  -1.35] p=<0.001  W/T/L 60/0/30
+k=1: without pheromone                               n=20    +0.15% [ -0.43,  +0.71] p=0.248   W/T/L 10/3/17
+k=1: without pheromone                               n=50    +0.63% [ +0.29,  +0.96] p=0.001   W/T/L 6/0/24
+k=1: without pheromone                               n=100   +1.43% [ +1.09,  +1.76] p=<0.001  W/T/L 2/0/28
+k=1: without pheromone                               n=all   +0.73% [ +0.46,  +1.00] p=<0.001  W/T/L 18/3/69
+k=1: arc corrections only vs TD-ACO                  n=20    -0.07% [ -0.94,  +0.81] p=0.612   W/T/L 15/0/15
+k=1: arc corrections only vs TD-ACO                  n=50    -2.25% [ -3.36,  -1.05] p=0.001   W/T/L 22/0/8
+k=1: arc corrections only vs TD-ACO                  n=100   -0.50% [ -1.72,  +0.82] p=0.339   W/T/L 17/0/13
+k=1: arc corrections only vs TD-ACO                  n=all   -0.94% [ -1.62,  -0.26] p=0.006   W/T/L 54/0/36
+k=1: start/end corrections only vs TD-ACO            n=20    +2.58% [ +0.69,  +4.60] p=0.140   W/T/L 15/0/15
+k=1: start/end corrections only vs TD-ACO            n=50    -7.19% [ -8.21,  -6.08] p=<0.001  W/T/L 29/0/1
+k=1: start/end corrections only vs TD-ACO            n=100  -11.85% [-12.50, -11.17] p=<0.001  W/T/L 30/0/0
+k=1: start/end corrections only vs TD-ACO            n=all   -5.49% [ -6.91,  -4.01] p=<0.001  W/T/L 74/0/16
+
+=== paired differences per metric (pooled over sizes) ===
+learned visibility (LG-ACO vs TD-ACO)                cost         -8.31% [ -9.79,  -6.82] p=<0.001 abs -64.092
+learned visibility (LG-ACO vs TD-ACO)                km          -13.42% [-15.50, -11.30] p=<0.001 abs -73.296
+learned visibility (LG-ACO vs TD-ACO)                hours        -9.96% [-11.59,  -8.29] p=<0.001 abs -2.771
+learned visibility (LG-ACO vs TD-ACO)                fuel         -8.74% [-10.56,  -6.87] p=<0.001 abs -14.277
+learned visibility (LG-ACO vs TD-ACO)                nveh        -16.04% [-18.53, -13.56] p=<0.001 abs -0.996
+learned visibility (LG-ACO vs TD-ACO)                delay_h      -9.19% [-12.30,  -5.88] p=<0.001 abs -0.451
+learned visibility (LG-ACO vs TD-ACO)                slow_share   +5.07% [ +1.52,  +8.84] p=0.048 abs +1.367
+learned visibility (LG-ACO vs TD-ACO)                cong_share  +55.23% [+15.69, +103.37] p=0.182 abs +0.258
+learned visibility (LG-ACO vs TD-ACO)                kmh          -0.28% [ -0.65,  +0.09] p=0.224 abs -0.087
+time-dependent forecasts (TD-ACO vs Classical ACO)   cost         -0.35% [ -0.73,  +0.02] p=0.062 abs -2.377
+time-dependent forecasts (TD-ACO vs Classical ACO)   km           -0.60% [ -1.21,  +0.03] p=0.035 abs -3.528
+time-dependent forecasts (TD-ACO vs Classical ACO)   hours        -0.51% [ -1.00,  -0.02] p=0.091 abs -0.098
+time-dependent forecasts (TD-ACO vs Classical ACO)   fuel         -0.18% [ -0.90,  +0.56] p=0.308 abs -0.559
+time-dependent forecasts (TD-ACO vs Classical ACO)   nveh         -0.52% [ -2.23,  +1.01] p=0.349 abs -0.041
+time-dependent forecasts (TD-ACO vs Classical ACO)   delay_h      -1.84% [ -3.67,  -0.09] p=0.293 abs -0.026
+time-dependent forecasts (TD-ACO vs Classical ACO)   slow_share   -0.57% [ -3.28,  +2.11] p=0.979 abs -0.474
+time-dependent forecasts (TD-ACO vs Classical ACO)   cong_share   -5.26% [-18.22,  +8.45] p=0.080 abs -0.189
+time-dependent forecasts (TD-ACO vs Classical ACO)   kmh          +0.07% [ -0.26,  +0.43] p=0.371 abs +0.018
+LG-ACO vs class-aware TD-ACO                         cost         -3.15% [ -4.01,  -2.28] p=<0.001 abs -25.355
+LG-ACO vs class-aware TD-ACO                         km           -7.34% [ -8.84,  -5.84] p=<0.001 abs -38.496
+LG-ACO vs class-aware TD-ACO                         hours        -5.27% [ -6.46,  -4.07] p=<0.001 abs -1.471
+LG-ACO vs class-aware TD-ACO                         fuel         -5.76% [ -7.28,  -4.22] p=<0.001 abs -9.726
+LG-ACO vs class-aware TD-ACO                         nveh         -0.62% [ -1.12,  -0.22] p=0.016 abs -0.030
+LG-ACO vs class-aware TD-ACO                         delay_h      -6.21% [ -9.07,  -3.11] p=<0.001 abs -0.282
+LG-ACO vs class-aware TD-ACO                         slow_share   -0.19% [ -3.28,  +2.76] p=0.957 abs -0.037
+LG-ACO vs class-aware TD-ACO                         cong_share  +14.60% [ -7.13, +38.99] p=0.669 abs +0.028
+LG-ACO vs class-aware TD-ACO                         kmh          -0.13% [ -0.45,  +0.19] p=0.451 abs -0.042
+class-aware rule (TD-ACO-CA vs TD-ACO)               cost         -5.45% [ -6.24,  -4.64] p=<0.001 abs -38.737
+class-aware rule (TD-ACO-CA vs TD-ACO)               km           -6.80% [ -7.79,  -5.77] p=<0.001 abs -34.800
+class-aware rule (TD-ACO-CA vs TD-ACO)               hours        -5.08% [ -5.85,  -4.29] p=<0.001 abs -1.300
+class-aware rule (TD-ACO-CA vs TD-ACO)               fuel         -3.25% [ -4.06,  -2.45] p=<0.001 abs -4.551
+class-aware rule (TD-ACO-CA vs TD-ACO)               nveh        -15.52% [-17.98, -13.11] p=<0.001 abs -0.967
+class-aware rule (TD-ACO-CA vs TD-ACO)               delay_h      -2.98% [ -4.99,  -0.97] p=<0.001 abs -0.169
+class-aware rule (TD-ACO-CA vs TD-ACO)               slow_share   +6.51% [ +2.96, +10.36] p=0.011 abs +1.405
+class-aware rule (TD-ACO-CA vs TD-ACO)               cong_share  +55.97% [+24.37, +95.12] p=0.138 abs +0.230
+class-aware rule (TD-ACO-CA vs TD-ACO)               kmh          -0.14% [ -0.47,  +0.18] p=0.625 abs -0.045
+TCFMu vs historical profile (TD-ACO)                 cost         -0.28% [ -0.69,  +0.10] p=0.145 abs -2.235
+TCFMu vs historical profile (TD-ACO)                 km           -0.70% [ -1.33,  -0.06] p=0.028 abs -3.645
+TCFMu vs historical profile (TD-ACO)                 hours        -0.35% [ -0.85,  +0.18] p=0.142 abs -0.085
+TCFMu vs historical profile (TD-ACO)                 fuel         -0.20% [ -0.94,  +0.59] p=0.156 abs -0.556
+TCFMu vs historical profile (TD-ACO)                 nveh         -0.22% [ -2.11,  +1.43] p=0.389 abs -0.033
+TCFMu vs historical profile (TD-ACO)                 delay_h      +0.22% [ -1.24,  +1.72] p=0.443 abs +0.003
+TCFMu vs historical profile (TD-ACO)                 slow_share   +0.58% [ -2.36,  +3.74] p=0.737 abs -0.228
+TCFMu vs historical profile (TD-ACO)                 cong_share  +14.79% [ -5.51, +37.25] p=0.670 abs -0.050
+TCFMu vs historical profile (TD-ACO)                 kmh          -0.25% [ -0.54,  +0.04] p=0.071 abs -0.067
+full framework (LG-ACO vs Classical ACO)             cost         -8.64% [-10.16,  -7.08] p=<0.001 abs -66.469
+full framework (LG-ACO vs Classical ACO)             km          -13.93% [-16.11, -11.73] p=<0.001 abs -76.823
+full framework (LG-ACO vs Classical ACO)             hours       -10.47% [-12.08,  -8.84] p=<0.001 abs -2.869
+full framework (LG-ACO vs Classical ACO)             fuel         -8.91% [-10.85,  -6.93] p=<0.001 abs -14.836
+full framework (LG-ACO vs Classical ACO)             nveh        -16.65% [-19.29, -14.01] p=<0.001 abs -1.037
+full framework (LG-ACO vs Classical ACO)             delay_h     -11.53% [-14.25,  -8.51] p=<0.001 abs -0.478
+full framework (LG-ACO vs Classical ACO)             slow_share   +3.46% [ +0.19,  +6.67] p=0.083 abs +0.894
+full framework (LG-ACO vs Classical ACO)             cong_share  +37.38% [+11.59, +68.51] p=0.334 abs +0.069
+full framework (LG-ACO vs Classical ACO)             kmh          -0.23% [ -0.51,  +0.07] p=0.058 abs -0.070
+full-strength correction (k=1) vs TD-ACO             cost         -7.65% [ -9.41,  -5.85] p=<0.001 abs -63.910
+full-strength correction (k=1) vs TD-ACO             km          -13.81% [-16.01, -11.59] p=<0.001 abs -75.988
+full-strength correction (k=1) vs TD-ACO             hours       -10.26% [-12.02,  -8.48] p=<0.001 abs -2.897
+full-strength correction (k=1) vs TD-ACO             fuel         -7.93% [-10.12,  -5.69] p=<0.001 abs -14.283
+full-strength correction (k=1) vs TD-ACO             nveh        -15.85% [-18.36, -13.41] p=<0.001 abs -0.989
+full-strength correction (k=1) vs TD-ACO             delay_h     -10.24% [-13.38,  -6.84] p=<0.001 abs -0.492
+full-strength correction (k=1) vs TD-ACO             slow_share   +4.67% [ +0.89,  +8.61] p=0.085 abs +1.171
+full-strength correction (k=1) vs TD-ACO             cong_share  +50.86% [+12.87, +96.83] p=0.166 abs +0.261
+full-strength correction (k=1) vs TD-ACO             kmh          -0.26% [ -0.61,  +0.08] p=0.470 abs -0.080
+
+=== equal-budget quality: realised cost relative to TD-ACO at 100 iterations (%) ===
+n=  20 Classical ACO          it1:+12.39 it2: +9.72 it5: +7.21 it10: +4.98 it25: +2.36 it50: +1.20 it100: +0.29
+n=  20 TD-ACO (profile)       it1:+12.52 it2:+10.07 it5: +7.09 it10: +5.04 it25: +2.47 it50: +1.58 it100: +0.48
+n=  20 TD-ACO                 it1:+12.27 it2: +9.87 it5: +7.30 it10: +5.09 it25: +2.37 it50: +0.93 it100: +0.00
+n=  20 TD-ACO-CA              it1: +7.45 it2: +5.65 it5: +3.82 it10: +2.43 it25: +0.42 it50: -0.40 it100: -0.83
+n=  20 LG-ACO                 it1: +5.11 it2: +4.23 it5: +2.95 it10: +2.42 it25: +1.85 it50: +1.40 it100: +0.86
+n=  20 LG-ACO (k=1)           it1: +6.39 it2: +5.51 it5: +4.85 it10: +4.49 it25: +3.82 it50: +3.33 it100: +3.18
+n=  20 TD-ACO (oracle)        it1:+12.81 it2: +9.55 it5: +7.11 it10: +5.13 it25: +2.35 it50: +1.15 it100: -0.10
+n=  20 TD-ACO no-pheromone    it1:+11.32 it2: +9.88 it5: +7.37 it10: +6.00 it25: +4.55 it50: +3.35 it100: +2.02
+n=  20 LG-ACO no-pheromone    it1: +5.60 it2: +4.44 it5: +3.37 it10: +3.00 it25: +2.01 it50: +1.55 it100: +1.08
+n=  20 LG-ACO no-pheromone (k=1) it1: +6.26 it2: +5.74 it5: +4.68 it10: +4.30 it25: +3.80 it50: +3.37 it100: +3.33
+n=  20 LG-ACO ph-trained      it1: +8.12 it2: +6.22 it5: +3.59 it10: +3.10 it25: +1.94 it50: +1.24 it100: +0.76
+n=  20 LG-ACO coord           it1: +7.86 it2: +5.80 it5: +4.32 it10: +3.50 it25: +2.52 it50: +1.77 it100: +1.54
+n=  20 LG-ACO nofeat          it1: +6.12 it2: +5.04 it5: +2.96 it10: +1.51 it25: +0.92 it50: +0.06 it100: -0.62
+n=  50 Classical ACO          it1:+13.59 it2:+11.80 it5: +8.76 it10: +6.41 it25: +3.96 it50: +2.10 it100: +0.23
+n=  50 TD-ACO (profile)       it1:+13.43 it2:+11.68 it5: +9.05 it10: +6.74 it25: +3.76 it50: +1.58 it100: -0.43
+n=  50 TD-ACO                 it1:+12.77 it2:+11.17 it5: +9.06 it10: +7.21 it25: +4.14 it50: +1.99 it100: +0.00
+n=  50 TD-ACO-CA              it1: +4.83 it2: +2.92 it5: +0.54 it10: -1.22 it25: -4.05 it50: -5.30 it100: -6.69
+n=  50 LG-ACO                 it1: -4.52 it2: -5.44 it5: -6.76 it10: -7.65 it25: -9.06 it50: -9.64 it100:-10.09
+n=  50 LG-ACO (k=1)           it1: -5.53 it2: -6.26 it5: -7.21 it10: -7.91 it25: -8.80 it50: -9.37 it100: -9.80
+n=  50 TD-ACO (oracle)        it1:+12.87 it2:+11.38 it5: +9.35 it10: +7.41 it25: +4.05 it50: +1.62 it100: -0.21
+n=  50 TD-ACO no-pheromone    it1:+12.33 it2:+10.91 it5: +9.23 it10: +7.87 it25: +6.08 it50: +5.50 it100: +4.41
+n=  50 LG-ACO no-pheromone    it1: -4.19 it2: -5.07 it5: -6.58 it10: -7.12 it25: -7.99 it50: -8.37 it100: -8.80
+n=  50 LG-ACO no-pheromone (k=1) it1: -5.45 it2: -6.26 it5: -7.26 it10: -7.68 it25: -8.40 it50: -8.80 it100: -9.24
+n=  50 LG-ACO ph-trained      it1: -6.36 it2: -6.77 it5: -7.93 it10: -8.63 it25: -9.61 it50:-10.09 it100:-10.52
+n=  50 LG-ACO coord           it1: -4.70 it2: -5.55 it5: -6.88 it10: -7.94 it25: -8.82 it50: -9.43 it100: -9.81
+n=  50 LG-ACO nofeat          it1: -4.66 it2: -5.38 it5: -7.13 it10: -7.90 it25: -9.12 it50: -9.69 it100:-10.26
+n= 100 Classical ACO          it1:+11.21 it2: +9.61 it5: +7.58 it10: +5.93 it25: +3.20 it50: +1.84 it100: +0.65
+n= 100 TD-ACO (profile)       it1:+11.34 it2: +9.43 it5: +7.38 it10: +5.97 it25: +3.68 it50: +2.29 it100: +0.89
+n= 100 TD-ACO                 it1:+10.89 it2: +8.79 it5: +7.33 it10: +6.01 it25: +3.22 it50: +1.63 it100: +0.00
+n= 100 TD-ACO-CA              it1: -0.35 it2: -1.37 it5: -2.82 it10: -4.19 it25: -6.61 it50: -7.72 it100: -8.84
+n= 100 LG-ACO                 it1:-10.79 it2:-11.42 it5:-12.37 it10:-13.12 it25:-14.35 it50:-14.98 it100:-15.70
+n= 100 LG-ACO (k=1)           it1:-12.88 it2:-13.32 it5:-14.06 it10:-14.59 it25:-15.47 it50:-15.96 it100:-16.35
+n= 100 TD-ACO (oracle)        it1:+11.08 it2: +9.74 it5: +7.59 it10: +5.47 it25: +3.29 it50: +1.71 it100: +0.08
+n= 100 TD-ACO no-pheromone    it1:+10.44 it2: +9.30 it5: +7.91 it10: +6.70 it25: +5.61 it50: +4.49 it100: +3.67
+n= 100 LG-ACO no-pheromone    it1:-10.47 it2:-11.27 it5:-12.12 it10:-12.48 it25:-13.22 it50:-13.64 it100:-13.81
+n= 100 LG-ACO no-pheromone (k=1) it1:-13.06 it2:-13.46 it5:-13.84 it10:-14.11 it25:-14.49 it50:-14.78 it100:-15.16
+n= 100 LG-ACO ph-trained      it1:-11.11 it2:-12.02 it5:-12.83 it10:-13.68 it25:-14.90 it50:-15.53 it100:-15.90
+n= 100 LG-ACO coord           it1: -9.85 it2:-10.65 it5:-11.85 it10:-12.78 it25:-14.06 it50:-14.85 it100:-15.24
+n= 100 LG-ACO nofeat          it1:-10.12 it2:-10.69 it5:-11.66 it10:-12.51 it25:-13.98 it50:-14.79 it100:-15.33
+
+=== iterations / seconds to reach the TD-ACO(100 it) planning cost (+tolerance) ===
+n=  20 tol=0.00 LG-ACO               reached  62.2%  median it    5.0  mean it   15.1  median s   0.10  (100 it = 2.46 s)
+n=  20 tol=0.00 LG-ACO (k=1)         reached  43.3%  median it    6.0  mean it   12.5  median s   0.14  (100 it = 2.16 s)
+n=  20 tol=0.00 LG-ACO coord         reached  50.0%  median it    5.0  mean it   12.7  median s   0.38  (100 it = 4.15 s)
+n=  20 tol=0.00 LG-ACO no-pheromone  reached  60.0%  median it    6.0  mean it   16.1  median s   0.11  (100 it = 2.28 s)
+n=  20 tol=0.00 LG-ACO nofeat        reached  70.0%  median it    6.0  mean it   20.1  median s   0.17  (100 it = 3.95 s)
+n=  20 tol=0.00 LG-ACO ph-trained    reached  53.3%  median it   16.5  mean it   21.0  median s   0.52  (100 it = 4.04 s)
+n=  20 tol=0.00 TD-ACO               reached  53.3%  median it   42.0  mean it   47.9  median s   0.78  (100 it = 2.14 s)
+n=  20 tol=0.00 TD-ACO no-pheromone  reached  10.0%  median it   25.0  mean it   27.3  median s   0.49  (100 it = 2.06 s)
+n=  20 tol=0.00 TD-ACO-CA            reached  73.3%  median it   10.0  mean it   18.8  median s   0.24  (100 it = 2.24 s)
+n=  20 tol=0.01 LG-ACO               reached  71.1%  median it    3.5  mean it   11.1  median s   0.08  (100 it = 2.46 s)
+n=  20 tol=0.01 LG-ACO (k=1)         reached  55.6%  median it    3.0  mean it   13.6  median s   0.08  (100 it = 2.16 s)
+n=  20 tol=0.01 LG-ACO coord         reached  56.7%  median it    2.0  mean it    8.2  median s   0.10  (100 it = 4.15 s)
+n=  20 tol=0.01 LG-ACO no-pheromone  reached  66.7%  median it    5.0  mean it    9.3  median s   0.09  (100 it = 2.28 s)
+n=  20 tol=0.01 LG-ACO nofeat        reached  90.0%  median it    4.0  mean it   14.4  median s   0.10  (100 it = 3.95 s)
+n=  20 tol=0.01 LG-ACO ph-trained    reached  63.3%  median it    4.0  mean it   18.4  median s   0.26  (100 it = 4.04 s)
+n=  20 tol=0.01 TD-ACO               reached  77.8%  median it   29.0  mean it   37.4  median s   0.65  (100 it = 2.14 s)
+n=  20 tol=0.01 TD-ACO no-pheromone  reached  33.3%  median it   40.0  mean it   42.0  median s   1.05  (100 it = 2.06 s)
+n=  20 tol=0.01 TD-ACO-CA            reached  83.3%  median it    9.0  mean it   17.4  median s   0.19  (100 it = 2.24 s)
+n=  20 tol=0.02 LG-ACO               reached  72.2%  median it    1.0  mean it    5.4  median s   0.04  (100 it = 2.46 s)
+n=  20 tol=0.02 LG-ACO (k=1)         reached  60.0%  median it    2.0  mean it    6.8  median s   0.04  (100 it = 2.16 s)
+n=  20 tol=0.02 LG-ACO coord         reached  63.3%  median it    3.0  mean it   10.7  median s   0.12  (100 it = 4.15 s)
+n=  20 tol=0.02 LG-ACO no-pheromone  reached  66.7%  median it    1.0  mean it    4.5  median s   0.03  (100 it = 2.28 s)
+n=  20 tol=0.02 LG-ACO nofeat        reached  90.0%  median it    3.0  mean it    9.5  median s   0.09  (100 it = 3.95 s)
+n=  20 tol=0.02 LG-ACO ph-trained    reached  73.3%  median it    3.0  mean it    8.9  median s   0.15  (100 it = 4.04 s)
+n=  20 tol=0.02 TD-ACO               reached  93.3%  median it   23.0  mean it   28.8  median s   0.52  (100 it = 2.14 s)
+n=  20 tol=0.02 TD-ACO no-pheromone  reached  46.7%  median it   29.0  mean it   36.4  median s   0.73  (100 it = 2.06 s)
+n=  20 tol=0.02 TD-ACO-CA            reached  88.9%  median it    4.5  mean it   12.7  median s   0.10  (100 it = 2.24 s)
+n=  50 tol=0.00 LG-ACO               reached 100.0%  median it    1.0  mean it    1.3  median s   0.10  (100 it = 9.04 s)
+n=  50 tol=0.00 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.2  median s   0.09  (100 it = 11.37 s)
+n=  50 tol=0.00 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.1  median s   0.13  (100 it = 42.34 s)
+n=  50 tol=0.00 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.3  median s   0.09  (100 it = 8.48 s)
+n=  50 tol=0.00 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.1  median s   0.14  (100 it = 40.71 s)
+n=  50 tol=0.00 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.1  median s   0.08  (100 it = 36.94 s)
+n=  50 tol=0.00 TD-ACO               reached  53.3%  median it   69.5  mean it   63.9  median s   6.10  (100 it = 9.74 s)
+n=  50 tol=0.00 TD-ACO no-pheromone  reached   3.3%  median it   76.0  mean it   76.0  median s 202.03  (100 it = 23.98 s)
+n=  50 tol=0.00 TD-ACO-CA            reached  96.7%  median it    6.0  mean it    9.0  median s   0.59  (100 it = 10.33 s)
+n=  50 tol=0.01 LG-ACO               reached 100.0%  median it    1.0  mean it    1.2  median s   0.10  (100 it = 9.04 s)
+n=  50 tol=0.01 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.1  median s   0.09  (100 it = 11.37 s)
+n=  50 tol=0.01 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.1  median s   0.13  (100 it = 42.34 s)
+n=  50 tol=0.01 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.1  median s   0.08  (100 it = 8.48 s)
+n=  50 tol=0.01 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.0  median s   0.11  (100 it = 40.71 s)
+n=  50 tol=0.01 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.1  median s   0.08  (100 it = 36.94 s)
+n=  50 tol=0.01 TD-ACO               reached  74.4%  median it   57.0  mean it   58.2  median s   5.52  (100 it = 9.74 s)
+n=  50 tol=0.01 TD-ACO no-pheromone  reached  13.3%  median it   49.0  mean it   48.2  median s   6.41  (100 it = 23.98 s)
+n=  50 tol=0.01 TD-ACO-CA            reached  96.7%  median it    4.0  mean it    6.9  median s   0.46  (100 it = 10.33 s)
+n=  50 tol=0.02 LG-ACO               reached 100.0%  median it    1.0  mean it    1.0  median s   0.09  (100 it = 9.04 s)
+n=  50 tol=0.02 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.0  median s   0.09  (100 it = 11.37 s)
+n=  50 tol=0.02 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.0  median s   0.13  (100 it = 42.34 s)
+n=  50 tol=0.02 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.0  median s   0.08  (100 it = 8.48 s)
+n=  50 tol=0.02 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.0  median s   0.11  (100 it = 40.71 s)
+n=  50 tol=0.02 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.0  median s   0.08  (100 it = 36.94 s)
+n=  50 tol=0.02 TD-ACO               reached  83.3%  median it   38.0  mean it   47.1  median s   3.73  (100 it = 9.74 s)
+n=  50 tol=0.02 TD-ACO no-pheromone  reached  13.3%  median it   49.0  mean it   48.2  median s   6.41  (100 it = 23.98 s)
+n=  50 tol=0.02 TD-ACO-CA            reached  97.8%  median it    4.0  mean it    5.8  median s   0.38  (100 it = 10.33 s)
+n= 100 tol=0.00 LG-ACO               reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 27.64 s)
+n= 100 tol=0.00 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 28.71 s)
+n= 100 tol=0.00 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.0  median s   0.24  (100 it = 30.84 s)
+n= 100 tol=0.00 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 26.83 s)
+n= 100 tol=0.00 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.0  median s   0.25  (100 it = 32.79 s)
+n= 100 tol=0.00 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.0  median s   0.27  (100 it = 33.00 s)
+n= 100 tol=0.00 TD-ACO               reached  45.6%  median it   52.0  mean it   54.7  median s  14.33  (100 it = 27.57 s)
+n= 100 tol=0.00 TD-ACO no-pheromone  reached   3.3%  median it   32.0  mean it   32.0  median s   7.65  (100 it = 24.51 s)
+n= 100 tol=0.00 TD-ACO-CA            reached 100.0%  median it    1.0  mean it    2.3  median s   0.39  (100 it = 116.57 s)
+n= 100 tol=0.01 LG-ACO               reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 27.64 s)
+n= 100 tol=0.01 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 28.71 s)
+n= 100 tol=0.01 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.0  median s   0.24  (100 it = 30.84 s)
+n= 100 tol=0.01 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 26.83 s)
+n= 100 tol=0.01 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.0  median s   0.25  (100 it = 32.79 s)
+n= 100 tol=0.01 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.0  median s   0.27  (100 it = 33.00 s)
+n= 100 tol=0.01 TD-ACO               reached  67.8%  median it   52.0  mean it   49.6  median s  12.54  (100 it = 27.57 s)
+n= 100 tol=0.01 TD-ACO no-pheromone  reached   6.7%  median it   58.0  mean it   58.0  median s  13.28  (100 it = 24.51 s)
+n= 100 tol=0.01 TD-ACO-CA            reached 100.0%  median it    1.0  mean it    1.8  median s   0.31  (100 it = 116.57 s)
+n= 100 tol=0.02 LG-ACO               reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 27.64 s)
+n= 100 tol=0.02 LG-ACO (k=1)         reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 28.71 s)
+n= 100 tol=0.02 LG-ACO coord         reached 100.0%  median it    1.0  mean it    1.0  median s   0.24  (100 it = 30.84 s)
+n= 100 tol=0.02 LG-ACO no-pheromone  reached 100.0%  median it    1.0  mean it    1.0  median s   0.26  (100 it = 26.83 s)
+n= 100 tol=0.02 LG-ACO nofeat        reached 100.0%  median it    1.0  mean it    1.0  median s   0.25  (100 it = 32.79 s)
+n= 100 tol=0.02 LG-ACO ph-trained    reached 100.0%  median it    1.0  mean it    1.0  median s   0.27  (100 it = 33.00 s)
+n= 100 tol=0.02 TD-ACO               reached  87.8%  median it   40.0  mean it   42.3  median s   9.29  (100 it = 27.57 s)
+n= 100 tol=0.02 TD-ACO no-pheromone  reached  13.3%  median it   42.5  mean it   46.5  median s  10.24  (100 it = 24.51 s)
+n= 100 tol=0.02 TD-ACO-CA            reached 100.0%  median it    1.0  mean it    1.4  median s   0.28  (100 it = 116.57 s)
+
+=== scenarios: mean realised cost gap to TD-ACO (%) ===
+daytype=holiday (Feb 6-8)      Greedy NN:+20.03 Classical ACO:+0.27 TD-ACO (profile):+0.24 TD-ACO:+0.00 TD-ACO-CA:-5.65 LG-ACO:-8.41 LG-ACO (k=1):-7.66 TD-ACO (oracle):-0.21
+      LG-ACO vs TD-ACO              -8.41% [-10.18,  -6.62] p=<0.001
+      TD-ACO vs Classical ACO       -0.24% [ -0.64,  +0.16] p=0.208
+      TD-ACO vs TD-ACO (profile)    -0.21% [ -0.63,  +0.22] p=0.239
+daytype=pre-holiday (Feb 5)    Greedy NN:+20.09 Classical ACO:+0.66 TD-ACO (profile):+0.49 TD-ACO:+0.00 TD-ACO-CA:-4.98 LG-ACO:-8.09 LG-ACO (k=1):-7.64 TD-ACO (oracle):+0.25
+      LG-ACO vs TD-ACO              -8.09% [-10.84,  -5.19] p=<0.001
+      TD-ACO vs Classical ACO       -0.61% [ -1.46,  +0.16] p=0.141
+      TD-ACO vs TD-ACO (profile)    -0.43% [ -1.38,  +0.35] p=0.427
+period=evening                Greedy NN:+20.27 Classical ACO:+0.55 TD-ACO (profile):+0.95 TD-ACO:+0.00 TD-ACO-CA:-5.91 LG-ACO:-8.60 LG-ACO (k=1):-8.06 TD-ACO (oracle):-0.11
+      LG-ACO vs TD-ACO              -8.60% [-11.13,  -5.91] p=<0.001
+      TD-ACO vs Classical ACO       -0.50% [ -1.34,  +0.24] p=0.386
+      TD-ACO vs TD-ACO (profile)    -0.89% [ -1.80,  -0.13] p=0.073
+period=midday                 Greedy NN:+21.31 Classical ACO:-0.30 TD-ACO (profile):-0.23 TD-ACO:+0.00 TD-ACO-CA:-5.80 LG-ACO:-8.54 LG-ACO (k=1):-8.17 TD-ACO (oracle):-0.39
+      LG-ACO vs TD-ACO              -8.54% [-11.22,  -5.63] p=<0.001
+      TD-ACO vs Classical ACO       +0.32% [ -0.28,  +0.92] p=0.578
+      TD-ACO vs TD-ACO (profile)    +0.26% [ -0.38,  +0.90] p=0.915
+period=morning                Greedy NN:+18.93 Classical ACO:+0.78 TD-ACO (profile):+0.25 TD-ACO:+0.00 TD-ACO-CA:-4.84 LG-ACO:-7.92 LG-ACO (k=1):-6.96 TD-ACO (oracle):+0.19
+      LG-ACO vs TD-ACO              -7.92% [-10.26,  -5.41] p=<0.001
+      TD-ACO vs Classical ACO       -0.75% [ -1.25,  -0.26] p=0.005
+      TD-ACO vs TD-ACO (profile)    -0.22% [ -0.74,  +0.32] p=0.432
+
+=== fleet mix and cost components (means per instance) ===
+n=  20 Classical ACO          fixed    95.25 fuel    71.52 driver    69.70 LDV  1.31 MDV  0.68
+n=  20 Greedy NN              fixed   115.31 fuel    87.94 driver    90.02 LDV  2.77 MDV  0.00
+n=  20 LG-ACO                 fixed    96.34 fuel    72.49 driver    68.93 LDV  1.18 MDV  0.79
+n=  20 LG-ACO (k=1)           fixed    99.38 fuel    74.68 driver    69.03 LDV  1.01 MDV  0.96
+n=  20 LG-ACO arcs-only       fixed    94.72 fuel    70.90 driver    68.74 LDV  1.27 MDV  0.70
+n=  20 LG-ACO coord           fixed    97.76 fuel    72.95 driver    68.55 LDV  1.10 MDV  0.87
+n=  20 LG-ACO nofeat          fixed    94.72 fuel    71.05 driver    68.60 LDV  1.27 MDV  0.70
+n=  20 LG-ACO ph-trained      fixed    96.55 fuel    71.99 driver    68.92 LDV  1.17 MDV  0.80
+n=  20 LG-ACO start/end-only  fixed    98.37 fuel    72.73 driver    68.26 LDV  1.07 MDV  0.90
+n=  20 TD-ACO                 fixed    94.72 fuel    71.98 driver    69.32 LDV  1.27 MDV  0.70
+n=  20 TD-ACO (oracle)        fixed    94.99 fuel    71.66 driver    69.01 LDV  1.29 MDV  0.69
+n=  20 TD-ACO (profile)       fixed    95.51 fuel    71.70 driver    69.68 LDV  1.33 MDV  0.67
+n=  20 TD-ACO-CA              fixed    95.13 fuel    70.50 driver    68.18 LDV  1.24 MDV  0.72
+n=  50 Classical ACO          fixed   201.42 fuel   141.48 driver   142.49 LDV  2.02 MDV  1.96
+n=  50 Greedy NN              fixed   254.57 fuel   161.50 driver   167.80 LDV  4.00 MDV  1.47
+n=  50 LG-ACO                 fixed   180.05 fuel   128.85 driver   126.37 LDV  0.20 MDV  2.87
+n=  50 LG-ACO (k=1)           fixed   180.57 fuel   129.47 driver   126.52 LDV  0.24 MDV  2.84
+n=  50 LG-ACO arcs-only       fixed   202.73 fuel   129.93 driver   133.05 LDV  2.13 MDV  1.90
+n=  50 LG-ACO coord           fixed   180.05 fuel   129.64 driver   126.81 LDV  0.20 MDV  2.87
+n=  50 LG-ACO nofeat          fixed   180.05 fuel   127.99 driver   126.38 LDV  0.20 MDV  2.87
+n=  50 LG-ACO ph-trained      fixed   180.05 fuel   127.72 driver   125.34 LDV  0.20 MDV  2.87
+n=  50 LG-ACO start/end-only  fixed   180.83 fuel   134.77 driver   132.44 LDV  0.27 MDV  2.83
+n=  50 TD-ACO                 fixed   201.95 fuel   140.56 driver   141.91 LDV  2.07 MDV  1.93
+n=  50 TD-ACO (oracle)        fixed   201.42 fuel   140.73 driver   141.18 LDV  2.02 MDV  1.96
+n=  50 TD-ACO (profile)       fixed   199.86 fuel   141.07 driver   141.39 LDV  1.89 MDV  2.02
+n=  50 TD-ACO-CA              fixed   180.83 fuel   137.07 driver   133.98 LDV  0.27 MDV  2.83
+n= 100 Classical ACO          fixed   399.13 fuel   258.46 driver   267.95 LDV  5.09 MDV  3.12
+n= 100 Greedy NN              fixed   465.22 fuel   290.47 driver   305.95 LDV  8.00 MDV  2.20
+n= 100 LG-ACO                 fixed   350.46 fuel   207.81 driver   216.68 LDV  0.60 MDV  5.43
+n= 100 LG-ACO (k=1)           fixed   350.46 fuel   204.97 driver   213.44 LDV  0.60 MDV  5.43
+n= 100 LG-ACO arcs-only       fixed   396.43 fuel   236.52 driver   248.89 LDV  4.43 MDV  3.53
+n= 100 LG-ACO coord           fixed   350.46 fuel   210.03 driver   218.57 LDV  0.60 MDV  5.43
+n= 100 LG-ACO nofeat          fixed   350.46 fuel   209.47 driver   218.38 LDV  0.60 MDV  5.43
+n= 100 LG-ACO ph-trained      fixed   349.86 fuel   207.57 driver   215.60 LDV  0.63 MDV  5.40
+n= 100 LG-ACO start/end-only  fixed   351.25 fuel   227.13 driver   233.79 LDV  0.67 MDV  5.40
+n= 100 TD-ACO                 fixed   396.66 fuel   256.57 driver   266.58 LDV  4.82 MDV  3.27
+n= 100 TD-ACO (oracle)        fixed   394.03 fuel   259.30 driver   267.12 LDV  4.71 MDV  3.30
+n= 100 TD-ACO (profile)       fixed   400.31 fuel   258.68 driver   268.77 LDV  5.13 MDV  3.11
+n= 100 TD-ACO-CA              fixed   351.16 fuel   242.43 driver   244.77 LDV  0.74 MDV  5.34
+
+=== realised minus planned cost (% of planned), mean over instances ===
+n=  20 Classical ACO           -2.87%  late routes/inst 0.000  overtime min/inst 0.00
+n=  20 Greedy NN               -1.14%  late routes/inst 0.000  overtime min/inst 0.00
+n=  20 LG-ACO                  -1.05%  late routes/inst 0.011  overtime min/inst 0.10
+n=  20 LG-ACO (k=1)            -1.12%  late routes/inst 0.000  overtime min/inst 0.00
+n=  20 TD-ACO                  -1.07%  late routes/inst 0.011  overtime min/inst 0.11
+n=  20 TD-ACO (oracle)         +0.01%  late routes/inst 0.000  overtime min/inst 0.00
+n=  20 TD-ACO (profile)        -2.33%  late routes/inst 0.000  overtime min/inst 0.00
+n=  20 TD-ACO-CA               -1.21%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 Classical ACO           -2.97%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 Greedy NN               -1.23%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 LG-ACO                  -1.36%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 LG-ACO (k=1)            -1.32%  late routes/inst 0.033  overtime min/inst 0.32
+n=  50 TD-ACO                  -1.25%  late routes/inst 0.022  overtime min/inst 0.06
+n=  50 TD-ACO (oracle)         -0.04%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 TD-ACO (profile)        -2.40%  late routes/inst 0.000  overtime min/inst 0.00
+n=  50 TD-ACO-CA               -1.24%  late routes/inst 0.011  overtime min/inst 0.07
+n= 100 Classical ACO           -2.69%  late routes/inst 0.011  overtime min/inst 0.10
+n= 100 Greedy NN               -1.01%  late routes/inst 0.100  overtime min/inst 0.52
+n= 100 LG-ACO                  -0.99%  late routes/inst 0.000  overtime min/inst 0.00
+n= 100 LG-ACO (k=1)            -1.06%  late routes/inst 0.000  overtime min/inst 0.00
+n= 100 TD-ACO                  -1.05%  late routes/inst 0.022  overtime min/inst 0.14
+n= 100 TD-ACO (oracle)         -0.03%  late routes/inst 0.011  overtime min/inst 0.02
+n= 100 TD-ACO (profile)        -2.14%  late routes/inst 0.000  overtime min/inst 0.00
+n= 100 TD-ACO-CA               -1.06%  late routes/inst 0.022  overtime min/inst 0.08
+
+=== multi-depot experiment (realised cost) ===
+n=50   cluster-first|D4   vs integrated|D4       +0.64% [ -1.60,  +2.68] p=0.368 W/T/L 8/0/12
+n=50   integrated|D1      vs integrated|D4       -2.33% [ -3.85,  -0.80] p=0.003 W/T/L 17/0/3
+n=50   integrated|D2      vs integrated|D4       -0.62% [ -2.38,  +1.10] p=0.571 W/T/L 11/0/9
+n=50   integrated|D6      vs integrated|D4       +0.90% [ -0.26,  +2.15] p=0.277 W/T/L 8/0/12
+n=50   integrated-LG|D1   vs integrated|D1       -5.11% [ -6.76,  -3.60] p=<0.001 W/T/L 18/0/2
+n=50   integrated-LG|D2   vs integrated|D2       -7.93% [ -9.70,  -6.11] p=<0.001 W/T/L 19/0/1
+n=50   integrated-LG|D4   vs integrated|D4       -9.85% [-10.80,  -8.90] p=<0.001 W/T/L 20/0/0
+n=50   integrated-LG|D6   vs integrated|D6      -10.41% [-11.74,  -9.00] p=<0.001 W/T/L 20/0/0
+n=50   integrated-LG|D4   vs cluster-first|D4   -10.23% [-12.00,  -8.19] p=<0.001 W/T/L 19/0/1
+n=50   cluster-first-LG|D4 vs integrated-LG|D4   +11.52% [ +9.07, +13.71] p=<0.001 W/T/L 1/0/19
+n=50   cluster-first-LG|D4 vs cluster-first|D4    -0.12% [ -0.38,  +0.11] p=0.452 W/T/L 10/0/10
+n=50   cluster-first-LG|D4 vs integrated|D4       +0.52% [ -1.79,  +2.58] p=0.475 W/T/L 8/0/12
+n=50   integrated-LG|D1   vs integrated-LG|D4    +2.73% [ +1.73,  +3.76] p=<0.001 W/T/L 2/0/18
+n=50   integrated-LG|D2   vs integrated-LG|D4    +1.37% [ +0.47,  +2.36] p=0.011 W/T/L 5/0/15
+n=50   integrated-LG|D6   vs integrated-LG|D4    +0.23% [ -0.75,  +1.31] p=0.756 W/T/L 9/0/11
+n=50   cluster-first-LG|D4  cost   484.13 vehicles  4.40 km   309.9 late 0.00
+n=50   cluster-first|D4     cost   484.75 vehicles  4.40 km   311.3 late 0.00
+n=50   integrated-LG|D1     cost   446.20 vehicles  3.10 km   322.7 late 0.00
+n=50   integrated-LG|D2     cost   440.21 vehicles  3.05 km   317.0 late 0.00
+n=50   integrated-LG|D4     cost   434.40 vehicles  3.05 km   308.8 late 0.00
+n=50   integrated-LG|D6     cost   435.22 vehicles  3.05 km   309.6 late 0.05
+n=50   integrated|D1        cost   471.19 vehicles  3.25 km   354.6 late 0.00
+n=50   integrated|D2        cost   479.18 vehicles  3.70 km   359.6 late 0.05
+n=50   integrated|D4        cost   482.38 vehicles  4.05 km   355.5 late 0.00
+n=50   integrated|D6        cost   486.64 vehicles  4.10 km   361.2 late 0.00
+n=100  cluster-first|D4   vs integrated|D4       -8.45% [ -9.62,  -7.28] p=<0.001 W/T/L 20/0/0
+n=100  integrated|D1      vs integrated|D4       +2.04% [ +1.27,  +2.85] p=<0.001 W/T/L 4/0/16
+n=100  integrated|D2      vs integrated|D4       +0.51% [ -0.59,  +1.70] p=0.546 W/T/L 9/0/11
+n=100  integrated|D6      vs integrated|D4       +0.17% [ -1.23,  +1.54] p=0.701 W/T/L 8/0/12
+n=100  integrated-LG|D1   vs integrated|D1       -9.79% [-10.71,  -8.87] p=<0.001 W/T/L 20/0/0
+n=100  integrated-LG|D2   vs integrated|D2      -13.53% [-14.53, -12.57] p=<0.001 W/T/L 20/0/0
+n=100  integrated-LG|D4   vs integrated|D4      -15.13% [-16.26, -13.94] p=<0.001 W/T/L 20/0/0
+n=100  integrated-LG|D6   vs integrated|D6      -14.91% [-15.90, -13.93] p=<0.001 W/T/L 20/0/0
+n=100  integrated-LG|D4   vs cluster-first|D4    -7.25% [ -8.59,  -5.92] p=<0.001 W/T/L 20/0/0
+n=100  cluster-first-LG|D4 vs integrated-LG|D4    +6.94% [ +5.36,  +8.52] p=<0.001 W/T/L 0/0/20
+n=100  cluster-first-LG|D4 vs cluster-first|D4    -0.91% [ -1.34,  -0.45] p=0.001 W/T/L 17/0/3
+n=100  cluster-first-LG|D4 vs integrated|D4       -9.29% [-10.43,  -8.11] p=<0.001 W/T/L 20/0/0
+n=100  integrated-LG|D1   vs integrated-LG|D4    +8.53% [ +6.79, +10.21] p=<0.001 W/T/L 0/0/20
+n=100  integrated-LG|D2   vs integrated-LG|D4    +2.41% [ +1.45,  +3.40] p=<0.001 W/T/L 3/0/17
+n=100  integrated-LG|D6   vs integrated-LG|D4    +0.40% [ -0.34,  +1.12] p=0.277 W/T/L 7/0/13
+n=100  cluster-first-LG|D4  cost   831.34 vehicles  7.85 km   493.3 late 0.00
+n=100  cluster-first|D4     cost   839.13 vehicles  7.95 km   509.2 late 0.00
+n=100  integrated-LG|D1     cost   844.15 vehicles  6.40 km   589.9 late 0.00
+n=100  integrated-LG|D2     cost   796.27 vehicles  6.05 km   531.5 late 0.00
+n=100  integrated-LG|D4     cost   777.54 vehicles  6.00 km   501.8 late 0.00
+n=100  integrated-LG|D6     cost   780.65 vehicles  6.10 km   504.1 late 0.00
+n=100  integrated|D1        cost   935.63 vehicles  7.75 km   684.1 late 0.15
+n=100  integrated|D2        cost   921.43 vehicles  7.70 km   677.2 late 0.05
+n=100  integrated|D4        cost   916.97 vehicles  8.20 km   659.2 late 0.05
+n=100  integrated|D6        cost   918.30 vehicles  8.10 km   659.5 late 0.00
+n=all  cluster-first|D4   vs integrated|D4       -3.91% [ -5.77,  -2.04] p=<0.001 W/T/L 28/0/12
+n=all  integrated|D1      vs integrated|D4       -0.14% [ -1.27,  +0.89] p=0.368 W/T/L 21/0/19
+n=all  integrated|D2      vs integrated|D4       -0.05% [ -1.10,  +0.99] p=0.963 W/T/L 20/0/20
+n=all  integrated|D6      vs integrated|D4       +0.53% [ -0.39,  +1.48] p=0.283 W/T/L 16/0/24
+n=all  integrated-LG|D1   vs integrated|D1       -7.45% [ -8.57,  -6.27] p=<0.001 W/T/L 38/0/2
+n=all  integrated-LG|D2   vs integrated|D2      -10.73% [-12.02,  -9.38] p=<0.001 W/T/L 39/0/1
+n=all  integrated-LG|D4   vs integrated|D4      -12.49% [-13.64, -11.39] p=<0.001 W/T/L 40/0/0
+n=all  integrated-LG|D6   vs integrated|D6      -12.66% [-13.73, -11.54] p=<0.001 W/T/L 40/0/0
+n=all  integrated-LG|D4   vs cluster-first|D4    -8.74% [ -9.97,  -7.47] p=<0.001 W/T/L 39/0/1
+n=all  cluster-first-LG|D4 vs integrated-LG|D4    +9.23% [ +7.65, +10.77] p=<0.001 W/T/L 1/0/39
+n=all  cluster-first-LG|D4 vs cluster-first|D4    -0.52% [ -0.80,  -0.24] p=<0.001 W/T/L 27/0/13
+n=all  cluster-first-LG|D4 vs integrated|D4       -4.39% [ -6.35,  -2.43] p=<0.001 W/T/L 28/0/12
+n=all  integrated-LG|D1   vs integrated-LG|D4    +5.63% [ +4.34,  +7.02] p=<0.001 W/T/L 2/0/38
+n=all  integrated-LG|D2   vs integrated-LG|D4    +1.89% [ +1.19,  +2.60] p=<0.001 W/T/L 8/0/32
+n=all  integrated-LG|D6   vs integrated-LG|D4    +0.31% [ -0.32,  +0.96] p=0.307 W/T/L 16/0/24
+customers not served from their cheapest depot (integrated, D=4): 42.7%
+n=all  cluster-first-LG|D4  cost   657.74 vehicles  6.12 km   401.6 late 0.00
+n=all  cluster-first|D4     cost   661.94 vehicles  6.17 km   410.3 late 0.00
+n=all  integrated-LG|D1     cost   645.17 vehicles  4.75 km   456.3 late 0.00
+n=all  integrated-LG|D2     cost   618.24 vehicles  4.55 km   424.3 late 0.00
+n=all  integrated-LG|D4     cost   605.97 vehicles  4.53 km   405.3 late 0.00
+n=all  integrated-LG|D6     cost   607.93 vehicles  4.58 km   406.9 late 0.03
+n=all  integrated|D1        cost   703.41 vehicles  5.50 km   519.3 late 0.07
+n=all  integrated|D2        cost   700.30 vehicles  5.70 km   518.4 late 0.05
+n=all  integrated|D4        cost   699.68 vehicles  6.12 km   507.4 late 0.03
+n=all  integrated|D6        cost   702.47 vehicles  6.10 km   510.4 late 0.00

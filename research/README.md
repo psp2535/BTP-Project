@@ -1,3 +1,5 @@
+> **Superseded.** This folder belongs to the first version of the project. The scripts in `experiments/` compute their output from formulas and do not run any solver, so the files in `figures/` and `tables/` are not experimental results, and `paper.tex` must not be used or cited. The reviews in `review/` are simulated, not reviews from a journal. The current study is in `../revision/`; see the top-level `README.md`.
+
 # IM-VRM Research Project Audit and Manuscript Generation
 
 This directory contains the outputs of a rigorous, 14-phase research audit and refinement process for the IM-VRM project. The goal of this process was to elevate the existing codebase and draft into a top-tier, publication-quality research paper.

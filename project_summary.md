@@ -1,3 +1,5 @@
+> **Superseded.** This document describes the first version of the project. Its results and claims (for example the 91.4 % forecast accuracy) are not supported by the code and must not be used or cited. The current study is in `revision/`; see the top-level `README.md`.
+
 # DeepACO-Enhanced Intelligent Multi-Depot Vehicle Routing and Management (IM-VRM)
 **Project Overview & Comprehensive Summary**
 

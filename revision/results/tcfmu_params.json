@@ -1,0 +1,108 @@
+{
+ "selected": {
+  "max_depth": 4,
+  "n_estimators": 300,
+  "learning_rate": 0.1
+ },
+ "grid": [
+  {
+   "max_depth": 3,
+   "n_estimators": 100,
+   "learning_rate": 0.03,
+   "val_acc": 0.7182474357350893,
+   "val_f1": 0.6398914099932983
+  },
+  {
+   "max_depth": 3,
+   "n_estimators": 100,
+   "learning_rate": 0.1,
+   "val_acc": 0.7135621121945043,
+   "val_f1": 0.6405050106744826
+  },
+  {
+   "max_depth": 3,
+   "n_estimators": 300,
+   "learning_rate": 0.03,
+   "val_acc": 0.7146701278966696,
+   "val_f1": 0.6420976617059301
+  },
+  {
+   "max_depth": 3,
+   "n_estimators": 300,
+   "learning_rate": 0.1,
+   "val_acc": 0.7132138786881094,
+   "val_f1": 0.6398108925919049
+  },
+  {
+   "max_depth": 4,
+   "n_estimators": 100,
+   "learning_rate": 0.03,
+   "val_acc": 0.7171394200329239,
+   "val_f1": 0.6403773966141154
+  },
+  {
+   "max_depth": 4,
+   "n_estimators": 100,
+   "learning_rate": 0.1,
+   "val_acc": 0.7132455362795999,
+   "val_f1": 0.6401065424953468
+  },
+  {
+   "max_depth": 4,
+   "n_estimators": 300,
+   "learning_rate": 0.03,
+   "val_acc": 0.713182221096619,
+   "val_f1": 0.6407084393055319
+  },
+  {
+   "max_depth": 4,
+   "n_estimators": 300,
+   "learning_rate": 0.1,
+   "val_acc": 0.7134671394200329,
+   "val_f1": 0.6433391473878521
+  },
+  {
+   "max_depth": 6,
+   "n_estimators": 100,
+   "learning_rate": 0.03,
+   "val_acc": 0.7167911865265291,
+   "val_f1": 0.6408378913780923
+  },
+  {
+   "max_depth": 6,
+   "n_estimators": 100,
+   "learning_rate": 0.1,
+   "val_acc": 0.7135937697859946,
+   "val_f1": 0.6411615903052362
+  },
+  {
+   "max_depth": 6,
+   "n_estimators": 300,
+   "learning_rate": 0.03,
+   "val_acc": 0.7138786881094087,
+   "val_f1": 0.6422667724570169
+  },
+  {
+   "max_depth": 6,
+   "n_estimators": 300,
+   "learning_rate": 0.1,
+   "val_acc": 0.7101114347220463,
+   "val_f1": 0.6404251221416786
+  }
+ ],
+ "base": {
+  "n_estimators": 300,
+  "max_depth": 6,
+  "learning_rate": 0.1,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "min_child_weight": 5,
+  "reg_lambda": 1.0,
+  "tree_method": "hist",
+  "n_jobs": 4,
+  "random_state": 20260
+ },
+ "n_train": 47343,
+ "n_val": 31588,
+ "protocol": "train Feb 2-3, validate Feb 4"
+}

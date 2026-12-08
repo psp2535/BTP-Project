@@ -1,0 +1,10 @@
+# Packages used by lgaco/ and scripts/. The versions in the comments are the
+# ones the reported results were produced with (Python 3.14, CPU only).
+numpy>=1.26        # 2.4.6
+scipy>=1.11        # 1.17.1
+pandas>=2.0        # 3.0.3
+scikit-learn>=1.3  # 1.9.0
+xgboost>=2.0       # 3.2.0
+torch>=2.1         # 2.12.0 (CPU build)
+joblib>=1.3        # 1.5.3
+matplotlib>=3.8    # 3.10.9
