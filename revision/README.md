@@ -1,8 +1,8 @@
 # LG-ACO revision package
 
 Clean re-implementation of every experiment reported in the revised manuscript.
-Nothing here depends on the legacy pipeline (`main.py`, `src/`, `research/`,
-`outputs/`) in the parent folder; the section "Earlier version (superseded)" of
+Nothing here depends on the legacy pipeline (`main.py`, `src/`, `outputs/`)
+in the parent folder; the section "Earlier version (superseded)" of
 the top-level README explains why the legacy results must not be used.
 
 ## Layout

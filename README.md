@@ -76,7 +76,7 @@ The full sequence of experiment scripts, with what each one writes, is in [`revi
 
 ## Earlier version (superseded)
 
-The files outside `revision/` — `main.py`, `src/`, `research/`, `IM-VRM_Paper.tex`, `project_summary.md`, `outputs/`, `interactive_simulation.py`, the `verify_*.py` and `generate_*.py` scripts, the notebooks and the diagrams in the root folder — belong to the first version of the project (*GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities*, also called IM-VRM / DeepACO in these files). They are kept for the record only.
+The files outside `revision/` — `main.py`, `src/`, `project_summary.md`, `outputs/`, `interactive_simulation.py`, the `verify_*.py` and `generate_*.py` scripts, the notebooks and the diagrams in the root folder — belong to the first version of the project (*GNN-Enhanced ACO for Dynamic and Green Multi-Depot Vehicle Routing in Smart Cities*, also called IM-VRM / DeepACO in these files). They are kept for the record only.
 
 **Do not use or cite the results and claims of the earlier version.** When we checked it against its own code we found that:
 
@@ -85,8 +85,10 @@ The files outside `revision/` — `main.py`, `src/`, `research/`, `IM-VRM_Paper.
 - the methods that were compared minimised different objectives;
 - the congestion forecaster used information from the hour it was predicting, and the accuracy stated in the earlier documents (91.4 %) is not produced by the code — its own output gives about 60 %;
 - the results table of the earlier README and paper (including "23 % less CO₂", "75 % fewer iterations" and the significance statement) could not be reproduced from the code and is withdrawn;
-- the scripts in `research/experiments/` compute their "results" from formulas and do not run any solver, so the files in `research/figures/` and `research/tables/` are not experimental results;
+- the scalability and sensitivity figures of the earlier version were computed from formulas and not from solver runs;
 - the fuel model was an uncalibrated step function of speed.
+
+The earlier paper draft (`IM-VRM_Paper.tex`), the `research/` folder with those figures and the simulated reviews, and a copy of a third-party article have been removed from the repository.
 
 The current study was written from scratch for these reasons: it re-runs every experiment from the raw data and reports the results as they came out, including the less favourable ones.
 

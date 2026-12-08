@@ -36,3 +36,9 @@ revision/.pytest_cache/
 revision/paper/
 revision/paper_overleaf.zip
 revision/Paper_Explained_Simply.pdf
+
+# Earlier version: removed from the repository, may still exist in a local working copy
+/research/
+/IM-VRM_Paper.tex
+/verify_paper_integrity.py
+/An_Intelligent_Multi-Depot_Vehicle_Routing_and_Management_Model_for_Smart_Cities (1).pdf
