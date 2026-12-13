@@ -1,0 +1,107 @@
+{
+  "created": "2026-12-09 12:44:33",
+  "source": "validation instances only (cache/val_pool.pkl, 21 instances)",
+  "K": 10,
+  "k_rule_mean_change_pct": 0.027168608149293227,
+  "ls_operators": [
+    "two_opt",
+    "or_opt",
+    "relocate",
+    "swap",
+    "two_opt_star",
+    "reassign",
+    "merge",
+    "split",
+    "eliminate"
+  ],
+  "aggregation": "mean8",
+  "margin0": 0.0,
+  "margins": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1
+  ],
+  "pyvrp_iters": {
+    "20": 900,
+    "50": 1300,
+    "100": 2800
+  },
+  "pyvrp_long_iters": {
+    "20": 9000,
+    "50": 13000,
+    "100": 28000
+  },
+  "pyvrp_params": "package defaults",
+  "budget_target_seconds": {
+    "20": 1.9683291999390349,
+    "50": 6.900898100051563,
+    "100": 19.732934300031047
+  },
+  "pyvrp_s_per_iter": {
+    "20": 0.0020963485999964176,
+    "50": 0.005501440999971237,
+    "100": 0.0071624743999564085
+  },
+  "run_o2": false,
+  "ls_n100_median_s": 1.4112137000192888,
+  "colony_seeds": [
+    0,
+    1,
+    2
+  ],
+  "pyvrp_seeds": [
+    0,
+    1,
+    2
+  ],
+  "lg_strength": 0.5,
+  "policy_file": "cache/policy_gnn_s0.pt",
+  "policy_sha256": "d2b413288a143ed5a25d48b4a99b47acc89ce06f6f80f8c0cbc1137fc3aad15e",
+  "windows_sha256": "959a9db8d2c4f619f4f2d17163325578d89c26a943352ecb5fae6e0e755f210e",
+  "selection": {
+    "slot0": {
+      "margin0": 0.0,
+      "feasible_share_by_margin": {
+        "0.0": 0.952,
+        "0.025": 1.0,
+        "0.05": 1.0,
+        "0.075": 1.0,
+        "0.1": 1.0
+      },
+      "final_feasible": 21,
+      "mean_ratio_ls": 0.724671517009846,
+      "mean_ratio_nols": 0.7318751245407776,
+      "escalations": 1
+    },
+    "mean17": {
+      "margin0": 0.0,
+      "feasible_share_by_margin": {
+        "0.0": 1.0,
+        "0.025": 1.0,
+        "0.05": 1.0,
+        "0.075": 1.0,
+        "0.1": 1.0
+      },
+      "final_feasible": 21,
+      "mean_ratio_ls": 0.7264311535746727,
+      "mean_ratio_nols": 0.7324392693430497,
+      "escalations": 0
+    },
+    "mean8": {
+      "margin0": 0.0,
+      "feasible_share_by_margin": {
+        "0.0": 0.952,
+        "0.025": 1.0,
+        "0.05": 1.0,
+        "0.075": 1.0,
+        "0.1": 1.0
+      },
+      "final_feasible": 21,
+      "mean_ratio_ls": 0.7242939431166727,
+      "mean_ratio_nols": 0.7305958884333679,
+      "escalations": 1
+    }
+  }
+}
