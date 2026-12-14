@@ -20,9 +20,11 @@ of the top-level README explains why its results must not be used.
 | `lgaco/policy.py` | learned visibility network and the REINFORCE loss |
 | `lgaco/stats.py` | paired bootstrap intervals and Wilcoxon tests |
 | `scripts/` | numbered experiment scripts (run in order), table and figure scripts |
-| `tests/` | smoke tests of the travel-time model, the shortest-path search, the fuel model and the colony |
+| `strongbl/` | stronger-baseline experiment: exact plan evaluator, time-dependent local search (TD-LS), static approximation for PyVRP 0.14.1; only *reads* `lgaco/` |
+| `tests/` | smoke tests of the travel-time model, the shortest-path search, the fuel model and the colony; unit tests of `strongbl/` (`test_strongbl_*.py`, pytest) |
 | `cache/` | intermediate arrays (aggregates, speed fields, embedding, trained networks) |
 | `results/` | every number quoted in the paper (CSV / JSON); `results/tables.txt` is the human-readable summary |
+| `results_strongbl/` | stronger-baseline experiment: frozen configuration, every run (`strong.csv`), analysis, `pilot_report.md`, `test_report.md`, logs; superseded outputs in `pilot_v1_superseded/` and `test_run1_standby_affected/` (each with a README) |
 | `figures/` | figures of the paper (PDF and PNG) |
 | `paper/` | manuscript (IEEEtran LaTeX), generated tables, bibliography; kept out of the public repository while the paper is under review |
 
@@ -76,6 +78,43 @@ they can be interrupted and restarted. To enlarge the benchmark, raise the third
 argument of `06_benchmark.py` (instance seeds per scenario and size) for all three
 groups and rerun the merge, analysis, table and figure scripts.
 
+## Stronger-baseline experiment (local search and an external solver)
+
+Added in response to the reviewers' request for a comparison with methods outside
+the ACO family (Sec. V-E and VII-J of the paper, Supplementary S-VII). Every
+method's plan is improved by a common time-dependent local search (TD-LS), and
+LG-ACO is compared with PyVRP 0.14.1, which plans on a static approximation of
+the costs, is scored with the same exact model and execution, and receives the
+same CPU time as LG-ACO + TD-LS. All settings were fixed on the 21 validation
+instances before the test run (`results_strongbl/frozen_config.json`).
+
+Result: with TD-LS, LG-ACO remains 5.2-5.3 % cheaper than TD-ACO and 1.5-3.0 %
+cheaper than TD-ACO-CA for 50 and 100 customers, but PyVRP + TD-LS is 1.5-2.2 %
+cheaper than LG-ACO + TD-LS at every size (83 of 90 test instances). The paper
+therefore claims an improvement within the ACO framework, not over the state of
+the art. Details: `results_strongbl/test_report.md`.
+
+Requires the results of the main benchmark (`results/benchmark.csv`), the trained
+network and the validation pool (`scripts/05b_validate_policy.py`).
+
+```
+python -m pytest tests/test_strongbl_tdeval.py tests/test_strongbl_tdls.py tests/test_strongbl_pyvrp.py
+python scripts/20r_strong_repro.py 3       # colony re-runs reproduce results/benchmark.csv
+python scripts/20a_strong_pilot.py 4       # validation pilot: K, PyVRP aggregation and margin, paired budget calibration
+python scripts/20b_pilot_report.py         # -> results_strongbl/pilot_report.md
+python scripts/20_strong_baselines.py 4    # test run, 90 instances (about 14 CPU hours: 3.5 h on four cores)
+python scripts/21_strong_analysis.py       # -> results_strongbl/analysis_strong.json (Holm over H1-H3 x n = 50, 100)
+python scripts/22_strong_report.py         # -> results_strongbl/test_report.md
+python scripts/24_strong_tables.py         # -> paper/tables/tab_strong*.tex (about 15 min: bootstrap)
+python scripts/25_strong_supp_tables.py    # -> paper/tables/tab_strong_{outcomes,ls,pilot}.tex
+```
+
+Timing matters for the budget match: workers are pinned to the efficiency cores
+8-11 of the i7-1250U (`strongbl.common.WORKER_CORES`); change them for another
+processor and rerun the pilot before the test run. Keep the machine awake during
+long runs: a laptop in standby inflates wall-clock times (CPU times and costs are
+unaffected).
+
 ## Protocol in one paragraph
 
 Development days: Feb 2-4, 2008 (hyper-parameters, embedding, visibility network,
@@ -92,7 +131,7 @@ review; this section applies to a working copy that has the `paper/` folder.
 
 `paper/main.tex` is an IEEEtran journal article and `paper/supplement.tex` the
 supplementary material (parameter study, fuel weight, larger budget, number of
-depots, tight shift, training curves). Upload the `paper/` folder to Overleaf; it is
+depots, tight shift, training curves, local search and external solver). Upload the `paper/` folder to Overleaf; it is
 self-contained (`paper/figures/` holds a copy of the figure PDFs, `paper/tables/` the
 generated tables). Locally: `pdflatex main && bibtex main && pdflatex main && pdflatex
 main` inside `paper/`, and `pdflatex supplement` twice. After re-rendering figures,
