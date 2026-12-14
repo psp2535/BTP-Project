@@ -1,0 +1,14 @@
+phase 1 done in 698 s; rows 420; all LS results feasible: True
+K rule: mean change of the LS cost from K=10 to K=20 = +0.0272 % (|.| < 0.1 -> K=10) -> K = 10
+median LG-ACO + TD-LS wall-clock per size (s): {20: 1.97, 50: 6.9, 100: 19.73}
+median TD-LS call at n=100: 1.41 s -> optional arm O2 is not run (threshold 0.3 s)
+phase 2 done in 0 s; median PyVRP s/iteration: {20: 2.096, 50: 5.501, 100: 7.162} ms -> budget-matched iterations: {20: 900, 50: 1300, 100: 2800}
+phase 3 done in 174 s; PyVRP solves 315; PyVRP-feasible 315
+  slot0: start margin 0.0; TD-feasible share by margin {'0.0': 0.952, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7247; without TD-LS 0.7319; escalations 1
+  mean17: start margin 0.0; TD-feasible share by margin {'0.0': 1.0, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7264; without TD-LS 0.7324; escalations 0
+  mean8: start margin 0.0; TD-feasible share by margin {'0.0': 0.952, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7243; without TD-LS 0.7306; escalations 1
+selected aggregation: mean8, starting margin 0.0
+phase 3b/3c (PyVRP seeds 1-2, budgets x0.5 and x2) done in 48 s; solves 88
+phase 4 determinism (identical routes and cost on repeat): True
+phase 5 done in 73 s
+pilot finished in 1005 s; frozen_config.json written

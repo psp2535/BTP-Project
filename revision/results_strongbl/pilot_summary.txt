@@ -1,0 +1,16 @@
+pilot version 2; workers pinned to cores [8, 9, 10, 11]
+phase 1 done in 808 s; rows 420; all LS results feasible: True
+K rule: mean change of the LS cost from K=10 to K=20 = +0.0272 % (|.| < 0.1 -> K=10) -> K = 10
+phase-1 median LG-ACO + TD-LS per size: wall s {20: 1.99, 50: 9.03, 100: 25.73} CPU s {20: 1.78, 50: 8.36, 100: 21.45}
+median TD-LS call at n=100: 1.63 s -> optional arm O2 is not run (threshold 0.3 s)
+phase 2 (paired calibration) done in 218 s; median LG-ACO + TD-LS CPU s {20: 1.66, 50: 6.04, 100: 18.23} ; PyVRP fixed a (s) {20: 0.035, 50: 0.115, 100: 0.269} per iteration b (ms) {20: 0.3973, 50: 1.0658, 100: 1.1763} ; median wall/CPU 1.028 -> budget-matched iterations: {20: 4000, 50: 5600, 100: 15600}
+phase 3 done in 954 s; PyVRP solves 315; PyVRP-feasible 315
+  slot0: start margin 0.0; TD-feasible share by margin {'0.0': 0.952, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7201; without TD-LS 0.7250; escalations 1
+  mean17: start margin 0.0; TD-feasible share by margin {'0.0': 1.0, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7197; without TD-LS 0.7247; escalations 0
+  mean8: start margin 0.0; TD-feasible share by margin {'0.0': 0.952, '0.025': 1.0, '0.05': 1.0, '0.075': 1.0, '0.1': 1.0}; final feasible 21/21; mean (PyVRP+TD-LS)/greedy 0.7206; without TD-LS 0.7247; escalations 1
+selected aggregation: mean17, starting margin 0.0
+phase 3b/3c (PyVRP seeds 1-2, budgets x0.5 and x2) done in 385 s; solves 84
+phase 3d (paired budget verification) done in 375 s; median PyVRP CPU / LG-ACO + TD-LS CPU: {'20_mean17': 0.997, '20_mean8': 1.017, '20_slot0': 1.014, '50_mean17': 1.048, '50_mean8': 0.994, '50_slot0': 1.034, '100_mean17': 1.03, '100_mean8': 1.065, '100_slot0': 1.05} -> all within tolerance
+phase 4 determinism (identical routes and cost on repeat): True
+phase 5 done in 306 s
+pilot finished in 3110 s; frozen_config.json written (budget_ok = True)
