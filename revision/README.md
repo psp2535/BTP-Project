@@ -25,6 +25,7 @@ of the top-level README explains why its results must not be used.
 | `cache/` | intermediate arrays (aggregates, speed fields, embedding, trained networks) |
 | `results/` | every number quoted in the paper (CSV / JSON); `results/tables.txt` is the human-readable summary |
 | `results_strongbl/` | stronger-baseline experiment: frozen configuration, every run (`strong.csv`), analysis, `pilot_report.md`, `test_report.md`, logs; superseded outputs in `pilot_v1_superseded/` and `test_run1_standby_affected/` (each with a README) |
+| `results_lgforecast/` | LG-ACO forecast ablation: every run (`lg_forecast.csv`), per-instance cache, `analysis.json`, `report.md` |
 | `figures/` | figures of the paper (PDF and PNG) |
 | `paper/` | manuscript (IEEEtran LaTeX), generated tables, bibliography; kept out of the public repository while the paper is under review |
 
@@ -115,6 +116,18 @@ processor and rerun the pilot before the test run. Keep the machine awake during
 long runs: a laptop in standby inflates wall-clock times (CPU times and costs are
 unaffected).
 
+## LG-ACO forecast ablation (Section VII-F, Supplement S-VIII)
+
+LG-ACO run with static speeds, the historical profile, the TCFMu forecast and the
+realized speeds on the 90 test instances (same network, strength, seeds and budget).
+Requires `results/benchmark.csv` and the trained network.
+
+```
+python scripts/26_lg_forecast_ablation.py 6   # 1,080 runs (about 6 CPU hours: 30 min on six cores); checks the LG-ACO runs against results/benchmark.csv
+python scripts/27_lg_forecast_analysis.py     # -> results_lgforecast/analysis.json, report.md
+python scripts/28_lg_forecast_tables.py       # -> paper/tables/tab_lgforecast{,_outcomes}.tex
+```
+
 ## Protocol in one paragraph
 
 Development days: Feb 2-4, 2008 (hyper-parameters, embedding, visibility network,
@@ -131,7 +144,7 @@ review; this section applies to a working copy that has the `paper/` folder.
 
 `paper/main.tex` is an IEEEtran journal article and `paper/supplement.tex` the
 supplementary material (parameter study, fuel weight, larger budget, number of
-depots, tight shift, training curves, local search and external solver). Upload the `paper/` folder to Overleaf; it is
+depots, tight shift, training curves, local search and external solver, traffic information for LG-ACO). Upload the `paper/` folder to Overleaf; it is
 self-contained (`paper/figures/` holds a copy of the figure PDFs, `paper/tables/` the
 generated tables). Locally: `pdflatex main && bibtex main && pdflatex main && pdflatex
 main` inside `paper/`, and `pdflatex supplement` twice. After re-rendering figures,
